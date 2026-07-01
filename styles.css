@@ -1431,13 +1431,16 @@ input, select { font-family: inherit; }
   .testimonials-inner { flex-direction: column; }
 
   .shop-layout { grid-template-columns: 1fr; padding-top: 100px; gap: 16px; }
+  .shop-layout > * { min-width: 0; }
   .shop-sidebar {
     position: static;
     display: block;
     margin-bottom: 8px;
+    width: 100%;
   }
   .sidebar-section {
     margin-bottom: 24px;
+    width: 100%;
   }
   .sidebar-section h3 { display: none; } /* Hide heading on mobile to save space */
   
@@ -1448,6 +1451,7 @@ input, select { font-family: inherit; }
     padding-bottom: 8px;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    width: 100%;
   }
   .category-list::-webkit-scrollbar {
     display: none;
