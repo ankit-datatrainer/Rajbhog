@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Cadio Restaurant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-styles">
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F8F6F1;
+      color: #1A1A1A;
+    }
+
+    .bg-brand-yellow {
+      background-color: #F8B61C;
+    }
+
+    .text-brand-yellow {
+      color: #F8B61C;
+    }
+
+    .hero-shape {
+      border-radius: 0 0 0 100px;
+    }
+
+    .about-shape {
+      border-radius: 100px 100px 0 100px;
+    }
+
+    .testimonial-shape {
+      border-radius: 100px 100px 0 100px;
+    }
+  </style>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="antialiased">
+<!-- BEGIN: MainHeader -->
+<header class="relative z-10 container mx-auto px-6 py-6 flex justify-between items-center">
+<div class="text-2xl font-bold tracking-tight">Rajbhog</div>
+<nav class="hidden md:flex space-x-8 items-center text-sm font-medium">
+<a class="text-white hover:text-gray-200" href="#">Home</a>
+<a class="text-gray-800 hover:text-brand-yellow transition-colors" href="#">About Us</a>
+<a class="text-gray-800 hover:text-brand-yellow transition-colors" href="#">Menu</a>
+<a class="text-gray-800 hover:text-brand-yellow transition-colors" href="#">Testimonials</a>
+<a class="text-gray-800 hover:text-brand-yellow transition-colors" href="#">Contact us</a>
+<div class="flex space-x-4 ml-4">
+<a class="text-gray-800 hover:text-brand-yellow" href="#"><i class="fas fa-search"></i></a>
+<a class="text-gray-800 hover:text-brand-yellow" href="#"><i class="fas fa-shopping-cart"></i></a>
+</div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: HeroSection -->
+<section class="relative container mx-auto px-6 pt-12 pb-24 md:py-32 flex flex-col-reverse md:flex-row items-center">
+<!-- Background Shape -->
+<div class="absolute top-0 right-0 w-2/3 h-full bg-brand-yellow hero-shape -z-10 hidden md:block"></div>
+<div class="md:w-1/2 pr-0 md:pr-12 mt-12 md:mt-0">
+<p class="text-brand-yellow font-medium mb-2 uppercase tracking-wide text-sm">_Restaurant</p>
+<h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
+        We Serve<br>
+        Delicious <span class="text-brand-yellow">Food</span>
+</h1>
+<p class="text-gray-600 mb-8 max-w-md text-sm leading-relaxed">
+        Keep it easy with these simple but delicious recipes from make-ahead lunches and midweek meals to fuss-free sides.
+      </p>
+<a class="inline-block bg-brand-yellow text-white font-medium px-8 py-3 rounded-full hover:bg-yellow-500 transition-colors shadow-lg shadow-yellow-500/30" href="#">Get started</a>
+</div>
+<div class="md:w-1/2 relative flex justify-center">
+<div class="relative w-full max-w-md">
+<!-- Main Plate -->
+<img alt="Main Dish" class="w-full h-auto rounded-full shadow-2xl object-cover relative z-10 border-8 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD61w1gwxZsRiu1Y0iT01EYZelMZXejcjUD2GahGd2V1Gvo3xEuLEqzts0xP7YhjAVcwJA_Ey4CcdUFgaGhoTfh9LiOE0XfzbsSu47UOwnG2byJXQ2OvUpcAc0cJBW3fTtAg4K7O-gpptZ71M8jIgZYNAYroXNG5C1YvhZSjr3OBAm7V5BGxmxrmCYEd_cmZj1Cw5jB_i3CyhiyWid-2GVotM3rta9mkdrLEpqUQa_3IwKlnhK1PlNfB1LxVVMArVC-nINKe5Wcb6pk">
+<!-- Floating Plates -->
+<img alt="Side Dish 1" class="absolute -right-4 top-1/4 w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-white shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhiayXcr4NZNJfQYI7w8mucL1lxn6Nfw9w2UkVocTgkwqqfEuxWnKXfuvOqrYn1VB-xQ_fBQdAoVlmQ-1KDtP5gZN63lspi7L8_cyhBPY996qIzrztg8TuUXfeqxxYzL_At7i5hcWJYAETtVcMTd12LvjIB5XFW2aTaWaVzBpgze6KZwNq7KI3syIrLIUIexQkiGcW47EnsuYiEJath9nhIv535qqVDIJ_zq_L2VjrroRtVP3H_YDT3rWeMBHgzIxwYhVph7VssyV8">
+<img alt="Side Dish 2" class="absolute left-1/4 -bottom-8 w-20 h-20 md:w-24 md:h-24 rounded-full border-4 border-white shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1XFTXT0JOcnhcX4mSjx3HpnuT0IlY5fu0O-_zT7mYQzav2-3LEfoom1TWJn7o9T6-ajPWS9jNdEW0EAnQUP-mbvROValJBSJ8OXxcz9J_zX3aFdGsAlsueYHAoJBH8lCq-ey6JFrl5u8_uHv4jZAxkthgCcucTzAa0Tr3LmDn_6uJ0f1Cqpn0PmfOBzafwY4BSDXGL80c12LYSxom9sCTO6vHmsm-Pl_Ug5YlwvAnXQ0rtgbV7it6L4uMg1tG5MjB6OGkfMFCT12P">
+<img alt="Side Dish 3" class="absolute -right-8 bottom-1/4 w-24 h-24 md:w-32 md:h-32 rounded-full border-4 border-white shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy2mZewBndl0qfkNjN-1zAuJSTNnpnnZFxruzcjREAaHVHQ-2vrE4zyRaLg5R1wKyq7fGTDY4c4q6r4IZM7-LPiNr0J-I7LEGnqhBW9qwWVKg3Pei3LNZtrzNswwM3_4r7cJv5HyFA-dWIhW5C0RpTBxcLpOKK-LsbIiVA4uZxjzh8oyc1dpWD2OvHhAiMNo0hGoyNOhj7BDPLAkrkrSVAmQ0AhpV6StZuo2NNJzLQjggw0ehHJGLiRFpPPJ3QRFpqTsoSBT9BVLYI">
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: AboutSection -->
+<section class="container mx-auto px-6 py-24 flex flex-col md:flex-row items-center gap-16">
+<div class="md:w-1/2 relative">
+<div class="bg-brand-yellow absolute inset-0 about-shape transform -translate-x-4 translate-y-4"></div>
+<img alt="About Us Food" class="w-full h-auto rounded-3xl object-cover relative z-10 shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBv5kDbrdmkPbkkhWYucyi4M2mek9vTVRIg8p_yWhb_55eFXbWHz-g3pxxYNDRM1QMVAfW5LXqE7sunBvaWJt-ceB1PHasFz0Khu6uEDGbIS-AbPk1cC8BmLaRZgcEZEVU1Gnm22G7kO7o_eZkXeE1r4CWOvZ12X1dm99t-6rKVs59aYBjD_uu9tCXR29UKeSu_t5x4HhuLHM5Slu9T0uP_P--KMzRlh7tPSUQNME0hU3OexaEg2EIWZMO3-qWumKMuCVaSCdOZ6bI">
+<img alt="Tomato Paste Can" class="absolute -bottom-8 -left-8 w-24 h-auto z-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Ia72AjKSeh3_y1HwSqb10uleWkdYvdylzD8n3VByk7mMp7SxpCqTP-ItG8GoRzrjOuiMWnksGzua0UCQEgN4NfuoLcuertgH2HwTKWkV-X0VoC_tAqFimcyA6AqhV4sPgmw1wgF1WrBCQ6wjrE0qRU0wXoajKG9TCaRC6D2fDNZTnBrqGTWu5_DM57g9tuzwYiqQomzoCXEB8J4OwD1WZqrJWxGTFzph_TyNmEDcnwyLSohZiZdHy3bZ-15IseDc3mfwEYdwjn5a">
+</div>
+<div class="md:w-1/2">
+<h2 class="text-4xl font-bold mb-6">About <span class="text-brand-yellow">Us</span></h2>
+<p class="text-gray-600 mb-8 text-sm leading-relaxed">
+        Keep healthy food readily available. When you get hungry, you're more likely to eat the first thing you see on the counter. Keep healthy food readily available. When you get hungry, you're more likely to eat the first thing you see on the counter.
+      </p>
+<a class="inline-block border border-gray-300 text-gray-800 font-medium px-8 py-2 rounded-full hover:bg-gray-100 transition-colors text-sm" href="#">View more</a>
+</div>
+</section>
+<!-- END: AboutSection -->
+<!-- BEGIN: PopularMenuSection -->
+<section class="container mx-auto px-6 py-24 text-center">
+<h2 class="text-4xl font-bold mb-16">Most Popular <span class="text-brand-yellow">Food</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Item 1 -->
+<div class="bg-white rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow text-left">
+<img alt="Breakfast Food" class="w-full h-48 object-cover rounded-2xl mb-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwjbY0E-3c4RbWWFlbPJt6qOPFN7CJoTz644txVDdEbC3yFYniNrv7w2yh00OTis3DvTmEEHykiwpBfBA4uSCCDLPR_jcrRcb7qT5ccvXOUKIQbpCSKxyEwyZ_fsGSwZG6SHNdQMdUdwqIPHorrQ6_7K9V4yv0VSBEhYMFQ5wJ7pSBxnxBDggR9MsIENihdhIsiDcmg3XAtXGG1oZm1Oyg3SJmdghmISYVd96IYY0jJsWwP87H0FhnLKBbi75SG5MYX1OeD2n9m7kV">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-semibold text-lg">Breakfast Food</h3>
+<span class="bg-brand-yellow text-white text-xs px-2 py-1 rounded-full">New Menu</span>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="text-brand-yellow text-sm">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+<span class="font-bold">₦ 15,000</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-white rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow text-left transform md:-translate-y-4">
+<img alt="Lunch Food" class="w-full h-48 object-cover rounded-2xl mb-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQn_6jLlFV3uPtjdQqabinbRyERSwNLcovvIzCkxouK88Jv8j5YVDMALFfiUajlFKLEPQutHkxBL_K2tlf58-d8ZeG9N0am_0ZwHJr4iZSTc936U-Nf3bxkdyZ9c13mdWcY06RP1U6bNnFl5F5G5zQBBFEyqhH9_y_EuPz29dqDygzE-nscSZOBWoH4mKFGwXQslWmMv7Tw3ae6qiZ0IozrDIwsuchFBO1ORjmukzrDsQBDTHL9YZySvK6tCDXNKW8bibvoJiGbXD4">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-semibold text-lg">Lunch Food</h3>
+<span class="bg-brand-yellow text-white text-xs px-2 py-1 rounded-full">Best Seller</span>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="text-brand-yellow text-sm">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star text-gray-300"></i>
+</div>
+<span class="font-bold">₦ 25,000</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-white rounded-3xl p-4 shadow-sm hover:shadow-md transition-shadow text-left">
+<img alt="Dinner Food" class="w-full h-48 object-cover rounded-2xl mb-4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4GZeWPV3kRiCglgwzZodawVu8_pKfu7Uofk_G97CkstmlcRyWWFKwjnvsF73iLJ3BW5cUTKmcqsH_tollZyyXU-hymmk1SoIurG-H9QW16s6fcwxd48AOvXSRx5nOJ6n2TCHTtDtOMWZ-TlyyTuVo9GXziZxBunX_O3O5k7HKmYNIn_XgQYtx7C-0BJ8uIXqnf1OvXyS4tu2YUP7ZxV52Cd0yBNcUsBPpnYqDWk-TQkMT89t-_ON8OShXFNk6OLnjd3pfrC58OfBs">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-semibold text-lg">Dinner Food</h3>
+<span class="bg-brand-yellow text-white text-xs px-2 py-1 rounded-full">Hot Menu</span>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="text-brand-yellow text-sm">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+<span class="font-bold">₦ 45,000</span>
+</div>
+</div>
+</div>
+<!-- Pagination Dots -->
+<div class="flex justify-center mt-8 space-x-2">
+<span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
+<span class="w-2 h-2 rounded-full bg-gray-300"></span>
+<span class="w-2 h-2 rounded-full bg-gray-300"></span>
+</div>
+</section>
+<!-- END: PopularMenuSection -->
+<!-- BEGIN: FeaturesSection -->
+<section class="container mx-auto px-6 py-24 text-center bg-[#FDFBF7]">
+<h2 class="text-3xl font-bold mb-16">Why choose our <span class="text-brand-yellow">Food ?</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Feature 1 -->
+<div class="text-center px-4">
+<div class="w-16 h-16 mx-auto bg-yellow-50 rounded-full flex items-center justify-center mb-6">
+<i class="fas fa-hamburger text-brand-yellow text-2xl"></i>
+</div>
+<h3 class="font-semibold text-xl mb-4">Quality Food</h3>
+<p class="text-gray-600 text-sm">Keep healthy food readily available. When you get hungry, you're more likely to eat.</p>
+</div>
+<!-- Feature 2 -->
+<div class="text-center px-4 bg-white py-8 rounded-3xl shadow-lg transform scale-105">
+<div class="w-16 h-16 mx-auto bg-yellow-50 rounded-full flex items-center justify-center mb-6">
+<i class="fas fa-crown text-brand-yellow text-2xl"></i>
+</div>
+<h3 class="font-semibold text-xl mb-4">Super Taste</h3>
+<p class="text-gray-600 text-sm">Keep healthy food readily available. When you get hungry, you're more likely to eat.</p>
+</div>
+<!-- Feature 3 -->
+<div class="text-center px-4">
+<div class="w-16 h-16 mx-auto bg-yellow-50 rounded-full flex items-center justify-center mb-6">
+<i class="fas fa-truck text-brand-yellow text-2xl"></i>
+</div>
+<h3 class="font-semibold text-xl mb-4">Fast Delivery</h3>
+<p class="text-gray-600 text-sm">Keep healthy food readily available. When you get hungry, you're more likely to eat.</p>
+</div>
+</div>
+</section>
+<!-- END: FeaturesSection -->
+<!-- BEGIN: TestimonialSection -->
+<section class="container mx-auto px-6 py-24">
+<h2 class="text-3xl font-bold mb-16 text-center">Our Customers <span class="text-brand-yellow">Say</span></h2>
+<div class="flex flex-col md:flex-row items-center justify-center gap-16">
+<div class="md:w-1/2 max-w-md">
+<div class="flex items-center mb-6">
+<img alt="Ojekemi Emmanuel" class="w-16 h-16 rounded-full mr-4 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHMdGGJQBaF5w3jxurTKTkqeQK6AZRNhGtKZ4jFUOOZjdDo8kpyApdbTWAz7rbbV6-h6Fy8ZgS6F_yIjUNFAoYXur2M5YmtdIH3LhZClSgvSWVI4lLpVXhsGzLfzXQiOtL8zzeQq5lQBT0Ded1ipIMpPbPkKLAnGlubZik-NAnwkGTu7FLx3ZWgV7nYyXLSMxGhRZeEH9aAfhFqXS_FLyQNNnyBiqVtxpXD4oeW3fuA-Q-JedfD6KLFtEmVWo6XRtciUxliqXYWsW1">
+<div>
+<h3 class="font-bold text-xl">Ojekemi Emmanuel</h3>
+<div class="text-brand-yellow text-sm">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600 italic mb-8">
+          "Keep healthy food readily available. When you get hungry, you're more likely to eat the first thing you see on the counter."
+        </p>
+<div class="flex items-center space-x-2">
+<button class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100"><i class="fas fa-chevron-left text-xs"></i></button>
+<img alt="User 1" class="w-10 h-10 rounded-full opacity-50 cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVAsLO13vvxIrssMKG9MY6TAM4XkrMZQsMtaV9UblaZ5dcWelWSueGLVIosIs0pW1LKLbrM3HhTc3Fsf32uS5PY10H_M7sbjO5neW6aOpUsSOWKLJgf3PpAyq8no-ifnbN-_ZmpbgY_QzCkfv9RSp7vDaBtSCeVDLCfu90zgDEi_46djQC1jn2QEoext0MjC6gElpX93TVyiuOei5AE5mxaZP1y4N0hW2EOxghOXmmRLwIcCVHSnD9c8Q8WrGcHDaJ9D3B_4LyoO52">
+<img alt="User 2" class="w-10 h-10 rounded-full opacity-50 cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-NQuGRmq5QRH1USN_v2uvf3O3Ev1HRXIrJDJgOSTMatPRtcopmeYQjRi5_4cRvrG4DaNYoiwlBZKwL07vg-uOypTsunZe2wwhTt9PiOnpj40Ko_eSkrM9_mLZNaPGTAL6ARfVcOcX3Dxv101ESAULvy2z0GheSamfnnzdAfQ1zXdJzOdyAx4H3JY_50MG8DJp-SPKmkykeKUvjnLADJHaxLaA2Uem-a45Eby1-qyb9V3XOd8TSyvDrG04k9uXYn3tMlMyKJq0CQ1g">
+<img alt="User 3" class="w-10 h-10 rounded-full opacity-50 cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwsfco873sRIAFzCBgfty1V3ZhvCvLvsMVq7iXFUXTDwJiLQ22HSYd2y6v3pyY894MdgwA6E3bJexLG4qdRzhmQLr3ABHaEJhE6aJyrRjx5fjBWo9iMfGmHC8Ec_rJwz-rjRws-nIpt_m48mz0upbPOKMXJ8qxgeU2_pkxU_8_3a5ZclnVUcOY-fepMno51ewNiFw66oA6XeEVamaLRhFXMUA7rDMjorPeQXDfiBkJp87Cc33LC9AbNADJ58R7svQfDjbAEsBytkED">
+</div>
+</div>
+<div class="md:w-1/2 relative">
+<div class="bg-brand-yellow absolute inset-0 testimonial-shape transform translate-x-4 -translate-y-4"></div>
+<img alt="Testimonial Food" class="w-full max-w-md rounded-full shadow-2xl relative z-10 border-8 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA-0JIgv3IHB10K77nnq0bdr-5w7WAjdv_NukaZGSoDQVIwjBBODjoDntTmNuzE6JF4_Si43f3sRuSMOA7tXE3pP_us7iwIDbMeA5r7lHIqmh4ksoCjEEpGGKTFBH5EGmve7gvnNhFZ9Sb9zCjocFTa3sUX9BX4AILjM1PBmS4ZHOUFLl5S35tb5AOAYI56YXfQtFiqH9AfDMnBhL3empLQGB4CUM10T3WmlGEU0MSo-WPwJgZ2RWEQ7JaLoseJMhVdlo2VnDr3k1g">
+<img alt="Sauce Bottle" class="absolute -right-4 bottom-8 w-16 h-auto z-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4r_tlRNoIcOeaYRNlzwe4msXy5s1vm43tsCivwP85g7uAzlkb22ipzZ8Z4CLMdWHIQG1nQeDAzgvl9Fq9R0R2q5KZeuf3dx1G5Px9lkDDXmVd2m88yhDPuk08FnsZahgoVroSCRVnh9x8E9hLM32HBXEmW4pX2QSdKCXlSauqMfQMlnbJbtdco_LgZWFl2yPu0hfsQCC_HtNgfQuub3Z0h8X5Fjl_xIVoHNGv-jNxqIu63tktUxezWBRJvkqXRz4_2QBC6hVgR_X6">
+</div>
+</div>
+</section>
+<!-- END: TestimonialSection -->
+<!-- BEGIN: Footer -->
+<footer class="bg-[#F8F6F1] pt-16 pb-8 border-t border-gray-200">
+<div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+<div>
+<div class="text-2xl font-bold tracking-tight mb-6">Rajbhog</div>
+<img alt="Footer Food Image" class="w-32 h-32 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbmXjmWV6PuSC-kGXhpIWG-PHdgzrzcbcKSPEplbjpOocDe8WrJEUuHBt4u1-m-o_zxv5ImENYu2DuvyiZpO6D8yinwR1IgTAUkmXWFoidosQo8psWJe3PGTRBu3L9S_njcV5f3AX8wLnkUd4zj-Z7Z1YA6veTSmxbSFLt8l-3S4ijFGz0Fhq154oFIQr5EffTPF337XcP0raCCDccv_AKfnM_oT1Ej7MgZaPU9XD1VFqxBwvY1GGV5nSqjG9D1vq0OMKISDryQFE6">
+</div>
+<div>
+<h4 class="font-bold mb-4">Opening hours</h4>
+<ul class="text-gray-600 text-sm space-y-2">
+<li class="">Mon-Fri: 09:00AM - 10:00PM</li>
+<li class="">Saturday: 09:00AM - 04:00PM</li>
+<li class="">Sunday: Closed</li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Contact us</h4>
+<ul class="text-gray-600 text-sm space-y-2">
+<li class="">Property E-2/256, Old Plot 255, 255- A, 256 And 256- B, Basement, Ground Floor, First Floor, Shastri Nagar, Inderlok, New Delhi</li>
+
+<li class="">+918375000950</li>
+
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Subscribe Us</h4>
+<div class="flex items-center">
+<input class="w-full bg-transparent border-b border-gray-400 focus:outline-none focus:border-brand-yellow py-2 text-sm text-gray-600" placeholder="Your email here" type="email">
+<button class="ml-2 w-8 h-8 bg-brand-yellow text-white rounded-full flex items-center justify-center shrink-0 hover:bg-yellow-500">
+<i class="fas fa-arrow-right text-sm"></i>
+</button>
+</div>
+<div class="mt-8 flex justify-end">
+<img alt="Vegetable Splash" class="w-24 h-auto opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVab2r415TdLse34pGsXB3EShfexCQHCTvt2FiABkD8AaMfWGlDSO9uVN07G3pBFHgg1Qf8SR_6vQyQRxYYJAm3hTdmzd7TWc5_APoPeGnICrOlGZ6RmscBWLyESSqr2d8yTMxfoQgJSD-sdAmdujUGXYMXcXBZf_NwqRkD506WFuY2iftZOS974whQk0th7aA0pW0uCk4QL3rDlYYKqyDmyHRhGtUISAHVdjZmDMNM0gDxnsDTju_9Pd3KZzZFSvXPIrUZ36MNGIg">
+</div>
+</div>
+</div>
+</footer>
+<!-- END: Footer -->
+
+
+</body></html>
