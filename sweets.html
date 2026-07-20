@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sweets — Rajbhog</title>
+<meta name="description" content="Rajbhog's mithai counter — malai ghewar, kesar rasmalai, paneer jalebi, kaju katli and more, made fresh in pure desi ghee."/>
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="apple-touch-icon" href="favicon.svg"/>
+<meta name="theme-color" content="#4f1100"/>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  body { font-family: 'Hanken Grotesk', sans-serif; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+
+<!-- ============ HEADER ============ -->
+<header class="flex flex-col w-full sticky top-0 z-50 bg-surface border-b border-outline-variant">
+  <div class="max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between gap-4">
+    <a class="flex items-center gap-2 flex-shrink-0" href="index.html">
+      <img src="favicon.svg" alt="" class="h-9 w-9 md:h-10 md:w-10" aria-hidden="true"/>
+      <span class="text-headline-sm md:text-headline-md text-primary font-bold tracking-tight leading-none">Rajbhog</span>
+    </a>
+
+    <div class="hidden lg:flex flex-1 max-w-md mx-8 relative">
+      <label for="search-sweets" class="sr-only">Search products</label>
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+      <input id="search-sweets" class="w-full pl-10 pr-4 py-2 bg-surface-cream border border-outline-variant rounded-full text-body-md focus:outline-none focus:border-primary transition-colors" placeholder="Search For Anything..." type="search"/>
+    </div>
+
+    <div class="flex items-center gap-1 sm:gap-3 text-primary">
+      <a class="hover:text-secondary transition-colors p-2" href="#" aria-label="Account">
+        <span class="material-symbols-outlined">person</span>
+      </a>
+      <a class="hover:text-secondary transition-colors relative p-2" href="shop.html" aria-label="Cart">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span data-cart-count class="hidden absolute top-0 right-0 bg-secondary text-white text-[10px] font-bold h-4 min-w-[1rem] px-1 rounded-full flex items-center justify-center">0</span>
+      </a>
+      <button data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" class="md:hidden p-2 text-primary" aria-label="Open menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="hidden md:flex justify-center border-t border-outline-variant bg-surface-container-lowest" aria-label="Main">
+    <ul class="flex space-x-6 lg:space-x-8 max-w-container-max mx-auto px-margin-desktop">
+      <li><a class="block py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a></li>
+      <li><a class="block py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors" href="gift-hampers.html">Hampers</a></li>
+      <li><a class="block py-3 text-label-md text-primary border-b-2 border-primary font-bold" href="sweets.html" aria-current="page">Sweets</a></li>
+      <li><a class="block py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors" href="shop.html">Namkeen</a></li>
+      <li><a class="block py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors" href="shop.html">Chaat</a></li>
+      <li><a class="block py-3 text-label-md text-on-surface-variant hover:text-primary transition-colors" href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Mobile drawer -->
+<div data-nav-backdrop class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+<aside id="mobile-drawer" data-nav-drawer class="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-surface z-[70] translate-x-full transition-transform duration-300 md:hidden flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <span class="text-headline-sm text-primary font-bold">Menu</span>
+    <button data-nav-toggle class="p-2 text-primary" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <nav class="flex flex-col p-2" aria-label="Mobile">
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="index.html">Home</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="gift-hampers.html">Gift Hampers</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-primary font-semibold hover:bg-surface-container" href="sweets.html">Sweets</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="shop.html">Namkeen &amp; Chaat</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="index.html#contact">Contact</a>
+  </nav>
+  <div class="mt-auto p-5 border-t border-outline-variant">
+    <a href="tel:+918375000950" class="flex items-center gap-2 text-label-md text-primary">
+      <span class="material-symbols-outlined text-lg">call</span> +91 83750 00950
+    </a>
+  </div>
+</aside>
+
+<main class="flex-1">
+
+  <!-- Category header -->
+  <section class="pt-10 md:pt-12 pb-6 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+    <nav class="flex items-center justify-center gap-2 mb-4 text-on-surface-variant text-label-md" aria-label="Breadcrumb">
+      <a class="hover:text-primary transition-colors" href="index.html">Home</a>
+      <span class="material-symbols-outlined text-sm">chevron_right</span>
+      <span class="text-primary">Sweets</span>
+    </nav>
+    <h1 class="text-display-lg-mobile md:text-display-lg text-primary mb-3">Sweets</h1>
+    <p class="text-body-md text-on-surface-variant max-w-2xl mx-auto mb-6">
+      Mithai made fresh every morning in pure desi ghee — from our signature malai ghewar to melt-in-mouth kaju katli.
+    </p>
+
+    <!-- Subcategory tabs -->
+    <div class="flex justify-start sm:justify-center overflow-x-auto hide-scrollbar gap-3 pb-2 -mx-margin-mobile px-margin-mobile sm:mx-0 sm:px-0">
+      <button data-filter="all" aria-pressed="true" class="px-6 py-2 rounded-full border border-primary bg-primary text-pure-white text-label-md whitespace-nowrap transition-colors flex-shrink-0">All Sweets</button>
+      <button data-filter="premium" aria-pressed="false" class="px-6 py-2 rounded-full border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary bg-pure-white text-label-md whitespace-nowrap transition-colors flex-shrink-0">Premium</button>
+      <button data-filter="ghee" aria-pressed="false" class="px-6 py-2 rounded-full border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary bg-pure-white text-label-md whitespace-nowrap transition-colors flex-shrink-0">Ghee Sweets</button>
+      <button data-filter="milk" aria-pressed="false" class="px-6 py-2 rounded-full border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary bg-pure-white text-label-md whitespace-nowrap transition-colors flex-shrink-0">Milk Sweets</button>
+    </div>
+  </section>
+
+  <!-- Product grid -->
+  <section class="py-6 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex items-center justify-between mb-6 gap-4">
+      <p data-result-count class="text-label-md text-on-surface-variant">10 items</p>
+      <div class="flex items-center gap-2">
+        <label for="sort-sweets" class="text-label-md text-on-surface-variant hidden sm:inline">Sort by</label>
+        <select id="sort-sweets" data-sort class="border border-outline-variant rounded-full px-4 py-2 text-label-md bg-pure-white text-on-surface focus:outline-none focus:border-primary">
+          <option value="popularity">Popularity</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div data-grid class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-gutter">
+
+      <!-- Malai Ghewar -->
+      <article data-product="Malai Ghewar" data-price="580" data-category="premium" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="absolute top-2 left-2 z-10 bg-secondary text-white text-label-sm px-2 py-1 rounded">Signature</div>
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Malai Ghewar" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-3.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Malai Ghewar">Malai Ghewar</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹580/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="500 gm" data-price="580" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">500 gm</button>
+              <button data-size="1 kg" data-price="1100" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">1 kg</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kesar Rasmalai -->
+      <article data-product="Kesar Rasmalai" data-price="79" data-category="milk" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Kesar Rasmalai" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-1.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Kesar Rasmalai">Kesar Rasmalai</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹79/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="1 pc" data-price="79" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">1 pc</button>
+              <button data-size="6 pcs" data-price="450" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">6 pcs</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Paneer Jalebi -->
+      <article data-product="Paneer Jalebi" data-price="225" data-category="ghee" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="absolute top-2 left-2 z-10 bg-secondary text-white text-label-sm px-2 py-1 rounded">Bestseller</div>
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Paneer Jalebi" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-2.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Paneer Jalebi">Paneer Jalebi</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹225/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="250 gm" data-price="225" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">250 gm</button>
+              <button data-size="500 gm" data-price="430" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">500 gm</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kaju Katli -->
+      <article data-product="Kaju Katli" data-price="325" data-category="premium" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="absolute top-2 left-2 z-10 bg-secondary text-white text-label-sm px-2 py-1 rounded">Bestseller</div>
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Kaju Katli" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-3.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Kaju Katli">Kaju Katli</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹325/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="250 gm" data-price="325" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">250 gm</button>
+              <button data-size="500 gm" data-price="620" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">500 gm</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Black Gulab Jamun -->
+      <article data-product="Black Gulab Jamun" data-price="209" data-category="milk" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Black Gulab Jamun" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-1.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Black Gulab Jamun">Black Gulab Jamun</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹209/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="500 gm" data-price="209" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">500 gm</button>
+              <button data-size="1 kg" data-price="400" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">1 kg</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kheer Mohan -->
+      <article data-product="Kheer Mohan" data-price="209" data-category="milk" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Kheer Mohan" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-2.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Kheer Mohan">Kheer Mohan</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹209/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="500 gm" data-price="209" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">500 gm</button>
+              <button data-size="1 kg" data-price="400" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">1 kg</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Soan Papdi -->
+      <article data-product="Soan Papdi (Desi Ghee)" data-price="125" data-category="ghee" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="absolute top-2 left-2 z-10 bg-secondary text-white text-label-sm px-2 py-1 rounded">Classic</div>
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Soan Papdi made in desi ghee" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/chaat-2.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Soan Papdi (Desi Ghee)">Soan Papdi</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹125/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="250 gm" data-price="125" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">250 gm</button>
+              <button data-size="500 gm" data-price="240" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">500 gm</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rasgulla -->
+      <article data-product="Rasgulla" data-price="195" data-category="milk" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Traditional Rasgulla in syrup" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-3.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Rasgulla">Rasgulla</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹195/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="500 gm" data-price="195" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">500 gm</button>
+              <button data-size="1 kg" data-price="370" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">1 kg</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Badam Halwa -->
+      <article data-product="Badam Halwa" data-price="450" data-category="premium" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="absolute top-2 left-2 z-10 bg-primary text-white text-label-sm px-2 py-1 rounded">Premium</div>
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Badam Halwa garnished with almonds and saffron" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-1.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Badam Halwa">Badam Halwa</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹450/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="250 gm" data-price="450" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">250 gm</button>
+              <button data-size="500 gm" data-price="860" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">500 gm</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Orange Burfee -->
+      <article data-product="Orange Burfee" data-price="182" data-category="ghee" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0px_4px_20px_rgba(117,30,0,0.08)] transition-shadow duration-300 flex flex-col relative">
+        <div class="aspect-square bg-surface-container-low overflow-hidden">
+          <img alt="Orange Burfee" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/images/sweets-2.svg"/>
+        </div>
+        <div class="p-3 md:p-4 flex flex-col flex-1">
+          <h2 class="text-headline-sm text-primary mb-1 truncate" title="Orange Burfee">Orange Burfee</h2>
+          <div class="mb-3"><span data-price-label class="text-headline-sm text-secondary">₹182/-</span></div>
+          <div class="mt-auto">
+            <div data-sizes class="flex gap-2 mb-3">
+              <button data-size="250 gm" data-price="182" aria-pressed="true" class="flex-1 py-1 px-2 border border-primary text-primary text-label-sm rounded bg-surface-cream transition-colors">250 gm</button>
+              <button data-size="500 gm" data-price="350" aria-pressed="false" class="flex-1 py-1 px-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary text-label-sm rounded transition-colors">500 gm</button>
+            </div>
+            <button data-add class="w-full bg-primary-container text-white py-2 rounded text-label-md hover:bg-primary transition-colors flex items-center justify-center gap-1">
+              ADD <span class="material-symbols-outlined text-[18px]">add</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p data-empty class="hidden text-center text-body-md text-on-surface-variant py-16">No sweets in this category yet.</p>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-surface-container-highest border-t border-outline-variant mt-12">
+  <div class="w-full py-12 md:py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter max-w-container-max mx-auto text-on-surface">
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center gap-2">
+        <img src="favicon.svg" alt="" class="h-9 w-9" aria-hidden="true"/>
+        <span class="text-headline-sm text-primary font-bold">Rajbhog</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant">Authentic namkeen, mithai &amp; gift hampers crafted with love in the heart of Delhi.</p>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="text-headline-sm text-primary mb-1">Menu</h4>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="gift-hampers.html">Gift Hampers</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="sweets.html">Sweets</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="shop.html">Namkeen &amp; Chaat</a>
+    </div>
+    <div class="flex flex-col gap-3">
+      <h4 class="text-headline-sm text-primary mb-1">Visit Us</h4>
+      <p class="text-body-md text-on-surface-variant">Property E-2/256, Shastri Nagar,<br/>Inderlok, New Delhi – 110052</p>
+      <a class="text-label-md text-on-surface-variant hover:text-primary" href="tel:+918375000950">+91 83750 00950</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary" href="mailto:info@rajbhog.in">info@rajbhog.in</a>
+    </div>
+    <div class="flex flex-col gap-4">
+      <h4 class="text-headline-sm text-primary">Newsletter</h4>
+      <p class="text-body-md text-on-surface-variant">Subscribe for festive specials and new arrivals.</p>
+      <form data-newsletter class="flex mt-2">
+        <label for="nl-sweets" class="sr-only">Email address</label>
+        <input id="nl-sweets" required class="w-full min-w-0 bg-pure-white border border-outline rounded-l py-2 px-4 focus:outline-none focus:border-primary text-body-md" placeholder="Enter Email Id" type="email"/>
+        <button type="submit" class="bg-primary-container text-white px-4 py-2 rounded-r hover:bg-secondary transition-colors flex-shrink-0" aria-label="Subscribe">
+          <span class="material-symbols-outlined text-lg align-middle">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-outline-variant/50 py-4 text-center px-4">
+    <p class="text-label-sm text-on-surface-variant">© 2026 Rajbhog. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

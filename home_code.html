@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Haldiram's - Curated to Delight, Designed to Impress</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#f2e6d9",
+                        "primary": "#4f1100",
+                        "primary-fixed": "#ffdbd0",
+                        "background": "#fff8f3",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#a23e1e",
+                        "inverse-primary": "#ffb59f",
+                        "surface-cream": "#FFF9F3",
+                        "secondary": "#a53c16",
+                        "surface-container": "#f8ecde",
+                        "outline": "#8a726b",
+                        "on-primary-fixed-variant": "#822707",
+                        "primary-container": "#751e00",
+                        "on-surface": "#201b13",
+                        "tertiary-container": "#003693",
+                        "primary-fixed-dim": "#ffb59f",
+                        "on-secondary-fixed": "#390b00",
+                        "tertiary-fixed-dim": "#b3c5ff",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-background": "#201b13",
+                        "tertiary": "#002264",
+                        "deep-black": "#1E1E1E",
+                        "on-surface-variant": "#57423c",
+                        "secondary-fixed": "#ffdbd0",
+                        "surface-dim": "#e4d8cb",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#ece1d3",
+                        "on-tertiary-fixed": "#00174a",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#dec0b8",
+                        "surface-container-lowest": "#ffffff",
+                        "pure-white": "#FFFFFF",
+                        "on-secondary-fixed-variant": "#842500",
+                        "inverse-surface": "#362f26",
+                        "inverse-on-surface": "#fbefe1",
+                        "secondary-fixed-dim": "#ffb59e",
+                        "surface-variant": "#ece1d3",
+                        "on-primary-fixed": "#3a0a00",
+                        "on-secondary-container": "#6d1d00",
+                        "surface": "#fff8f3",
+                        "on-tertiary-container": "#87a5ff",
+                        "on-primary-container": "#ff8661",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#fef2e4",
+                        "secondary-container": "#ff7e53",
+                        "on-tertiary-fixed-variant": "#14409c",
+                        "surface-bright": "#fff8f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.1", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Banner -->
+<div class="bg-surface-container-high py-2 px-margin-mobile md:px-margin-desktop text-center">
+<p class="font-label-sm text-label-sm text-on-surface">Delivering PAN India &amp; Free Shipping across India on Orders above ₹799</p>
+</div>
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-container-high flex flex-col w-full sticky top-0 z-50 shadow-sm">
+<div class="max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between border-b border-outline-variant">
+<!-- Logo -->
+<a class="flex-shrink-0" href="#">
+<img alt="Haldiram's" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvAesSdiEBx7epGEOE0gfsI453yHSAg43hYMqCPb8sB8509slpdhy9SrpYxBPe-jVVTdAhHxqqhVugMATJhmXyqm1cAzlKN4F9kkJx6tCHlWh5rS53q5KP6GdAmJR3-FtMHxT45GEkk2pZPiprCgD1SGrlT7PscE2KveAwq8dDvGDc2SnQKHMcv7c1HVfna80B2ms0oPZtfZhbVOn5rWyT0JdyE7AXNo2F0nBxbV32draqLbS8mUDP2JMc"/>
+</a>
+<!-- Search -->
+<div class="hidden md:flex flex-1 max-w-xl mx-8 relative">
+<input class="w-full bg-surface-cream border border-outline-variant rounded-full py-2 pl-4 pr-10 focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface" placeholder="Search For Anything..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline">search</span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 text-primary">
+<a class="hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+</a>
+<a class="hover:text-secondary transition-colors relative" href="#">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-secondary text-white text-[10px] rounded-full h-4 w-4 flex items-center justify-center">0</span>
+</a>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex max-w-container-max mx-auto w-full px-margin-desktop py-3 gap-6 justify-center">
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 font-bold" href="#">Hampers</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Sweets</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Savories</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Bakery</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Beverages</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Ready To Eat</a>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 bg-gradient-to-t from-black/60 to-transparent">
+<div class="bg-cover bg-center w-full h-full absolute inset-0 -z-10 mix-blend-overlay opacity-80" data-alt="A grand festive setup with various Haldiram's sweet boxes and hampers arranged beautifully on a decorated table with floral elements and warm lighting, creating a premium gifting atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZ9dy3nsY23nMzwDIpx0LczYCzjVVeCmyb9FAFCIaQ8tcmG-GKiTDmersUlLI4-DErlZmd4xLsHU1wriRxwCyFBKg44AeZBlPKxCkFIAtI7Um8CoJMZMd6Q8eUvOpNPdCcIrQ_zoe9i2weBoWrZnLtzPMDNa63psw9M-sL7Zv02-rQkTmIU5mcgtG4RGwajohINkFLQOktR86O-H7Z1VrQGaNLkEUkXcfQU3raVwj-jxsC_AE_4GvVng')"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile max-w-4xl mx-auto flex flex-col items-center gap-6">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-pure-white drop-shadow-lg">
+                    Curated to Delight, Designed to Impress.
+                </h1>
+<a class="inline-block bg-primary text-white font-label-md text-label-md py-3 px-8 rounded hover:bg-secondary transition-colors shadow-md uppercase tracking-wider" href="#">
+                    EXPLORE HAMPERS
+                </a>
+</div>
+</section>
+<!-- Top Categories -->
+<section class="py-12 bg-surface">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap justify-center gap-8 md:gap-16">
+<!-- Category 1 -->
+<a class="flex flex-col items-center gap-3 group" href="#">
+<div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+<img alt="Wedding Gifting" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida/AP1WRLsBTovZvnGeWJRBL283vani1Fk5h7btEAor6gbgnjAST7lT-DP7yezB-ISncddQwJ4ErE57MOw7PNnBy-J9hk1Xhja2NExm_zsUBDKTdTO1I-VpOjzRVGgVsShC3l88tmxdoO1WGSF66vDFBIK9svCp3EZDZudyH1H78nX_K5gD0M9vggLyfPTCsYI4nlFPri2yqmXhCspSn98Zz5zVZJRgcaiDPqhcfGMmJAgZIlB3wpx8KCjz2CV3FK6x"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Wedding<br/>Gifting</span>
+</a>
+<!-- Category 2 -->
+<a class="flex flex-col items-center gap-3 group" href="#">
+<div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+<img alt="Corporate Gifting" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida/AP1WRLvn-3Uiey_vN102gftSG2yleXhYeIqkRgpDk_eldYCy9GnE9Jar1Jjv1-8cmd7zf2La1I97WejrQptyK__l5xIttMZROjl__Y6pLsCRjdiwYpSx8SeqhY5Ci6xJrO0oIbmqzxbGO2qpueMCJ4x8xIHWJUH3FhBbeMipIg6_GTYNEBwbMWQmRC5m_ldGF9v9P-cKT_X3H9tVgHQjADx4ILj4ytpilWiA_wjv2jGP_cl2ytjuKWrHILcjetMy"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Corporate<br/>Gifting</span>
+</a>
+<!-- Category 3 -->
+<a class="flex flex-col items-center gap-3 group" href="#">
+<div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+<img class="w-full h-full object-cover rounded-full" data-alt="Premium assorted Indian sweets arranged on a decorative plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0jboHZp6_LKJp8MnTlybKcsaKWK3YVJBdPzy-LgfNjBKuRTt4jtl2Rl4BlPs507p9tYJY5wws6TqHyHnbMqwykZ4PHilzL3SvGXAIWh9fJ03HprO6VkavhGNYwcVI5Tx2AL4LJPA-nmo77pXMnxpHdz2pJIRTCzm7QKHRADwtvPFwBwQG3hRkXAX27oXpY7gDqBzOC0yT_RYX82rvEPSV2L-g51anbvq4J97Jl8vSgAz2EJKPZVSJDw"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Premium<br/>Sweets</span>
+</a>
+<!-- Category 4 -->
+<a class="flex flex-col items-center gap-3 group" href="#">
+<div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+<img class="w-full h-full object-cover rounded-full" data-alt="A best-selling gift hamper basket filled with assorted snacks and sweets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRvDfLCXH_u5UbXcozR4Tpaevom--gCLlvIf1eKV4ohOsvPFRK7Xv_-Dlb5wLldQASda-7cVLU0JVAerYhxyQNHXziY3mrTlYMqgoP6TQIbCnFt-3Nk6yQO8uoYgrWojllbJNZJwf6PIVDEi7dUWs9o2J6qFwnLhUU3Ee2x9qMurh-JjagFP33GzcxQtp2ql55_0ySbq9gP_P9Jg0KhKt3rKAOjOJIxh0pE2nCcyJ-Yr1yRNL7YOJSww"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Best Selling<br/>Hampers</span>
+</a>
+</div>
+</section>
+<!-- Ready Made Hampers -->
+<section class="py-section-gap bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-10">
+<h2 class="font-headline-md text-headline-md text-primary mb-2">Ready Made Hampers</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Discover Our Range Of Handpicked Haldiram's Hampers</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Item 1 -->
+<div class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+<div class="relative aspect-square p-4">
+<img alt="Fancy Dry Fruits Box (Cc)" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/AP1WRLvalAIJY0T_v-uz2t732QWOoBbBpg9lk870Pom6jzV7KCfwuiNzQdVwc3cXqHLq-20MR9J1Dqa4VZlnNuTEDDgCW5p2Uph6dtGdBjvv7zUGySCOQ99_KpxFIr-V4V0c5_pFr69E9DfqXecG-sDJUmRfQcRf0BcLsZKdIAA2eCovjVrOgLzoQ8F89wqrbQhbS_bkAYRqmFBS_2OWPPRFua4fZMyJrDOzPtEpEHIku8-6AGS4Tb3r_SSeRvQ"/>
+</div>
+<div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Fancy Dry Fruits Box (Cc)</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Green Cardamom</span>
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Pistachios</span>
+</div>
+<div class="mt-auto">
+<span class="text-[12px] text-on-surface-variant block mb-1">1 Kg</span>
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-sm text-headline-sm text-secondary">₹2300/-</span>
+</div>
+<button class="w-full bg-primary text-white font-label-md text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+<div class="relative aspect-square p-4 bg-surface-container-high/30">
+<img alt="Fancy Dry Fruits Tokni (H1)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 rounded" src="https://lh3.googleusercontent.com/aida/AP1WRLs3O6r6iF7EsceWRbgynFX1P2iIX4x8Dg-lZc1oM7b3SvIzIKwV5AbqO0P3mPDhEPQI0sCxGXK4Nb6jQX8--Cu8n7_F5Q8NYSkOl-Kavq-bJv-_2fzoj4qie48xVdFlumZKFFOgmvXcfvTCkTi_Pn8MR4yLfTRahWEuNY8-wq3i45tHOlyeWYeDj78jTKsdFOkiw94Flx-av3DtXruhm2apaqqlmpgUutil2ZlCLWcj-8MBe0nnjKKVDd8u"/>
+</div>
+<div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Fancy Dry Fruits Tokni (H1)</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Almonds</span>
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Cashew Nut</span>
+</div>
+<div class="mt-auto">
+<span class="text-[12px] text-on-surface-variant block mb-1">800 gm</span>
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-sm text-headline-sm text-secondary">₹1805/-</span>
+</div>
+<button class="w-full bg-primary text-white font-label-md text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+<div class="relative aspect-square p-4">
+<img alt="Joyful Gift Hamper" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/AP1WRLufjfC3mhGpJ1BHMSCXD61-JmmgHZAR36dmRwvJmrHj2wVJBZfdqjKxR-zSw7V42Rq6VYzD3z_rfq0XNloqZPKVFjkYO_QiHXVdAMjLTqIIvuXLusMoHFDXcLNB2wj8nGN-zW6YFUsQNOH4KWdm7KR594K7-QsKeK0jK1mPzGuthIVURkGefg-Fk1oEtgteNfAoTTK9YWBdx7UriNT44tOm3lldrDJ3VNjnP7ABvHQY401TBJb62xZJ6U-q"/>
+</div>
+<div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Joyful Gift Hamper</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Lemon Bhel</span>
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">All In One</span>
+</div>
+<div class="mt-auto">
+<span class="text-[12px] text-on-surface-variant block mb-1">600 gm</span>
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-sm text-headline-sm text-secondary">₹687/-</span>
+</div>
+<button class="w-full bg-primary text-white font-label-md text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+<div class="relative aspect-square p-4">
+<img alt="Sunshine Gift Basket" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida/AP1WRLt8vKmS7Jf0y5j8kMx0kRlHCVklhsKZcgSuA5Dcdi7inl0jAHJW_9JUQ6JTZugmFo0UGKZxsF1y_qgOReCisunup3ZFJBasxF5rHYgTGZiIe2ZKWrglgXkzWr2RNKFP7qjlNR5Eb78sorJDB1B-bPHwnhlB7_ywwo01zwpIjJkL6AoX0CabFff5U0JrE38DZzWFXfoNyBSRcgeLeNovhuomjjcSQma8zBWqSOste5A50kyYXcOLdtpwizjH"/>
+</div>
+<div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Sunshine Gift Basket</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Assorted</span>
+<span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Sweets</span>
+</div>
+<div class="mt-auto">
+<span class="text-[12px] text-on-surface-variant block mb-1">1.2 Kg</span>
+<div class="flex justify-between items-center mb-4">
+<span class="font-headline-sm text-headline-sm text-secondary">₹1450/-</span>
+</div>
+<button class="w-full bg-primary text-white font-label-md text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-dim border-t border-outline-variant dark:border-outline">
+<div class="w-full py-12 md:py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto text-on-surface">
+<!-- Brand Column -->
+<div class="flex flex-col gap-4">
+<img alt="Haldiram's Logo" class="h-12 w-auto object-contain self-start grayscale opacity-80 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida/AP1WRLvAesSdiEBx7epGEOE0gfsI453yHSAg43hYMqCPb8sB8509slpdhy9SrpYxBPe-jVVTdAhHxqqhVugMATJhmXyqm1cAzlKN4F9kkJx6tCHlWh5rS53q5KP6GdAmJR3-FtMHxT45GEkk2pZPiprCgD1SGrlT7PscE2KveAwq8dDvGDc2SnQKHMcv7c1HVfna80B2ms0oPZtfZhbVOn5rWyT0JdyE7AXNo2F0nBxbV32draqLbS8mUDP2JMc"/>
+<p class="font-body-md text-body-md text-on-surface-variant">Corporate Office<br/>Haldiram Snacks Pvt. Ltd.</p>
+</div>
+<!-- Links Column 1 -->
+<div class="flex flex-col gap-3">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Menu</h4>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Gift Hampers</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Sweets</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Savories</a>
+</div>
+<!-- Links Column 2 -->
+<div class="flex flex-col gap-3">
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Help</h4>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Contact Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Find Your Nearest Store</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Track Your Order</a>
+</div>
+<!-- Newsletter Column -->
+<div class="flex flex-col gap-4">
+<h4 class="font-headline-sm text-headline-sm text-primary">With Love, From Haldiram's</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Subscribe to our newsletter for Haldiram's offers.</p>
+<div class="flex mt-2 relative">
+<input class="w-full bg-pure-white border border-outline rounded-l py-2 pl-4 pr-4 focus:outline-none focus:border-primary font-body-md" placeholder="Enter Email Id" type="email"/>
+<button class="bg-primary-container text-white px-4 py-2 rounded-r hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-sm align-middle">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/50 py-4 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Haldiram's. All Rights Reserved.</p>
+</div>
+</footer>
+</body></html>

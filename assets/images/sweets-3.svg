@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect width="400" height="400" fill="#FFFBF2"/>
+<defs><pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse">
+<circle cx="6" cy="6" r="2" fill="#4f1100" opacity="0.07"/></pattern></defs>
+<rect width="400" height="400" fill="url(#d)"/>
+    <circle cx="200" cy="210" r="118" fill="#eee5d2"/>
+    <circle cx="200" cy="210" r="100" fill="#fff"/>
+    <circle cx="163" cy="185" r="30" fill="#d9a441"/>
+    <circle cx="237" cy="185" r="30" fill="#b04a20"/>
+    <circle cx="200" cy="245" r="30" fill="#d9a441"/>
+    <circle cx="163" cy="185" r="7" fill="#4f1100" opacity=".35"/>
+    <circle cx="237" cy="185" r="7" fill="#fff" opacity=".5"/>
+    <circle cx="200" cy="245" r="7" fill="#4f1100" opacity=".35"/>
+    <text x="200" y="358" font-family="Hanken Grotesk,sans-serif" font-size="19" font-weight="600" fill="#4f1100" text-anchor="middle" opacity=".55">Mithai</text>
+</svg>

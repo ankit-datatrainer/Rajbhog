@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FBC53A"/>
-      <stop offset="1" stop-color="#F8B61C"/>
+      <stop offset="0" stop-color="#751e00"/>
+      <stop offset="1" stop-color="#4f1100"/>
     </linearGradient>
   </defs>
   <!-- Rounded brand tile -->
   <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#rb)"/>
-  <!-- Subtle sweet-dot accents (namkeen/sweets motif) -->
-  <circle cx="14" cy="14" r="2.4" fill="#ffffff" opacity="0.5"/>
-  <circle cx="50" cy="50" r="2.4" fill="#7b5800" opacity="0.35"/>
+  <!-- Sweet-dot accents (namkeen/mithai motif) -->
+  <circle cx="14" cy="14" r="2.4" fill="#F8B61C" opacity="0.55"/>
+  <circle cx="50" cy="50" r="2.4" fill="#F8B61C" opacity="0.4"/>
   <!-- Monogram R for Rajbhog -->
   <path d="M22 46V18h11.6c5.9 0 9.9 3.4 9.9 8.9 0 3.9-2.1 6.8-5.6 8.1L45 46h-7.4l-5.8-9.4h-2.7V46H22zm7.1-15.1h3.7c2.4 0 3.9-1.4 3.9-3.6s-1.5-3.5-3.9-3.5h-3.7v7.1z"
-        fill="#1A1A1A"/>
+        fill="#F8B61C"/>
 </svg>

@@ -3,7 +3,7 @@
    Warm & Organic Restaurant System
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ---- CSS Custom Properties (Design Tokens) ---- */
 :root {
@@ -49,7 +49,7 @@
   --error-container: #ffdad6;
 
   /* Typography */
-  --font-family: 'Plus Jakarta Sans', sans-serif;
+  --font-family: 'Neue Montreal', 'Inter', sans-serif;
 
   /* Spacing */
   --space-base: 8px;

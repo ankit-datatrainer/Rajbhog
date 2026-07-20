@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<rect width="400" height="400" fill="#eee5d2"/>
+<defs><pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse">
+<circle cx="6" cy="6" r="2" fill="#4f1100" opacity="0.06"/></pattern></defs>
+<rect width="400" height="400" fill="url(#d)"/>
+    <path d="M104 190h192l-22 96a26 26 0 0 1-26 21h-96a26 26 0 0 1-26-21z" fill="#fff"/>
+    <rect x="96" y="176" width="208" height="20" rx="10" fill="#4f1100"/>
+    <circle cx="160" cy="228" r="18" fill="#d9a441"/>
+    <circle cx="205" cy="242" r="15" fill="#b04a20"/>
+    <circle cx="246" cy="226" r="17" fill="#d9a441"/>
+    <circle cx="184" cy="266" r="11" fill="#b04a20" opacity=".7"/>
+    <circle cx="224" cy="270" r="10" fill="#4f1100" opacity=".45"/>
+    <text x="200" y="358" font-family="Hanken Grotesk,sans-serif" font-size="19" font-weight="600" fill="#4f1100" text-anchor="middle" opacity=".55">Chaat</text>
+</svg>

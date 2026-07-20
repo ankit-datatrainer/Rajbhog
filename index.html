@@ -1,416 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rajbhog — Premium Namkeen, Sweets & Snacks | Inderlok, New Delhi</title>
-  <meta name="description" content="Rajbhog serves authentic Indian namkeen, sweets, chaat and snacks since generations. Visit us at Inderlok, New Delhi or order online.">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rajbhog — Curated to Delight, Designed to Impress</title>
+<meta name="description" content="Rajbhog — premium namkeen, mithai and gift hampers from Inderlok, New Delhi. Curated hampers, fresh sweets and authentic Delhi chaat, delivered across India."/>
 
-  <!-- Favicon / Brand Icon -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="apple-touch-icon" href="favicon.svg">
-  <meta name="theme-color" content="#F8B61C">
+<!-- Favicon / Brand Icon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="apple-touch-icon" href="favicon.svg"/>
+<meta name="theme-color" content="#4f1100"/>
 
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  body { font-family: 'Hanken Grotesk', sans-serif; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
 </head>
-<body>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
 
-  <!-- ============ HEADER ============ -->
-  <header class="main-header" id="mainHeader">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">Raj<span>bhog</span></a>
+<!-- Top Banner -->
+<div class="bg-surface-container-high py-2 px-margin-mobile md:px-margin-desktop text-center">
+  <p class="text-label-sm text-on-surface">Delivering PAN India &amp; Free Shipping across India on Orders above ₹799</p>
+</div>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Home</a>
-        <a href="#about">About Us</a>
-        <a href="shop.html">Menu</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#footer">Contact Us</a>
-      </nav>
+<!-- ============ HEADER ============ -->
+<header class="bg-surface flex flex-col w-full sticky top-0 z-50 shadow-sm">
+  <div class="max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop py-4 flex items-center justify-between gap-4 border-b border-outline-variant">
+    <!-- Brand -->
+    <a class="flex items-center gap-2 flex-shrink-0" href="index.html">
+      <img src="favicon.svg" alt="" class="h-9 w-9 md:h-10 md:w-10" aria-hidden="true"/>
+      <span class="text-headline-sm md:text-headline-md text-primary font-bold tracking-tight leading-none">Rajbhog</span>
+    </a>
 
-      <div class="nav-actions">
-        <button class="nav-icon-btn" aria-label="Search">
-          <span class="material-symbols-outlined">search</span>
-        </button>
-        <button class="nav-icon-btn cart-btn" aria-label="Cart" id="cartToggle">
-          <span class="material-symbols-outlined">shopping_cart</span>
-          <span class="cart-badge" id="cartBadge">0</span>
-        </button>
-        <a href="shop.html" class="btn-order">Order Now</a>
-        <button class="mobile-menu-toggle" id="mobileToggle" aria-label="Toggle menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+    <!-- Search (desktop) -->
+    <div class="hidden lg:flex flex-1 max-w-xl mx-4 relative">
+      <label for="search-desktop" class="sr-only">Search products</label>
+      <input id="search-desktop" class="w-full bg-surface-cream border border-outline-variant rounded-full py-2 pl-4 pr-10 focus:outline-none focus:border-primary text-body-md text-on-surface" placeholder="Search For Anything..." type="search"/>
+      <span class="material-symbols-outlined absolute right-3 top-2.5 text-outline pointer-events-none">search</span>
     </div>
-  </header>
 
-  <!-- ============ HERO SECTION ============ -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-content animate-on-scroll">
-        <p class="hero-label">_Namkeen & Sweets</p>
-        <h1 class="hero-title">
-          We Serve<br>
-          Delicious <span class="highlight">Namkeen</span>
-        </h1>
-        <p class="hero-description">
-          Authentic Indian namkeen, sweets, and snacks crafted with love since generations. From crispy mathi to melt-in-mouth ghewar — taste the tradition of Rajbhog.
-        </p>
-        <a href="shop.html" class="btn-primary">
-          Explore Menu <span class="material-symbols-outlined">arrow_forward</span>
-        </a>
-      </div>
-
-      <div class="hero-image animate-on-scroll">
-        <div class="hero-shape"></div>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Indian_veg_restaurant_at_Delhi%2C_India.jpg"
-             alt="Rajbhog Indian Restaurant"
-             class="hero-main-plate">
-
-        <img src="https://foodish-api.com/images/dessert/dessert1.jpg"
-             alt="Crispy Namkeen"
-             class="hero-floating hero-float-1">
-
-        <img src="https://foodish-api.com/images/dessert/dessert2.jpg"
-             alt="Golden Sweets"
-             class="hero-floating hero-float-2">
-
-        <img src="https://foodish-api.com/images/samosa/samosa2.jpg"
-             alt="Delicious Chaat"
-             class="hero-floating hero-float-3">
-      </div>
+    <!-- Actions -->
+    <div class="flex items-center gap-1 sm:gap-3 text-primary">
+      <a class="hover:text-secondary transition-colors p-2" href="#" aria-label="Account">
+        <span class="material-symbols-outlined text-2xl">person</span>
+      </a>
+      <a class="hover:text-secondary transition-colors relative p-2" href="shop.html" aria-label="Cart">
+        <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+        <span data-cart-count class="hidden absolute top-0 right-0 bg-secondary text-white text-[10px] rounded-full h-4 min-w-[1rem] px-1 flex items-center justify-center">0</span>
+      </a>
+      <!-- Mobile menu toggle -->
+      <button data-nav-toggle aria-expanded="false" aria-controls="mobile-drawer" class="md:hidden p-2 text-primary" aria-label="Open menu">
+        <span class="material-symbols-outlined text-2xl">menu</span>
+      </button>
     </div>
-  </section>
-
-  <!-- ============ ABOUT SECTION ============ -->
-  <section class="about" id="about">
-    <div class="container about-inner">
-      <div class="about-image-wrapper animate-on-scroll">
-        <div class="about-shape-bg"></div>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Vegetarian_Restaurant_Bangalore_India.jpg"
-             alt="Rajbhog Indian Restaurant Interior">
-      </div>
-
-      <div class="about-content animate-on-scroll">
-        <h2>About <span class="highlight">Us</span></h2>
-        <p>
-          Rajbhog is a beloved name in Inderlok, New Delhi — known for its authentic namkeen, traditional Indian sweets, and irresistible chaat. With a legacy rooted in quality and tradition, every product is crafted from the finest ingredients, ensuring the perfect balance of taste and freshness. From our famous mathi and ghewar to lip-smacking gol gappe and kesar rasmalai — Rajbhog is where tradition meets taste.
-        </p>
-        <a href="shop.html" class="btn-secondary">View Our Menu</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ POPULAR MENU SECTION ============ -->
-  <section class="popular-menu" id="menu">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">Most Popular <span class="highlight">Snacks</span></h2>
-
-      <div class="menu-grid">
-        <!-- Item 1 -->
-        <div class="menu-card animate-on-scroll">
-          <img src="https://foodish-api.com/images/dessert/dessert1.jpg"
-               alt="Masala Mathi"
-               class="menu-card-image">
-          <div class="menu-card-header">
-            <h3>Masala Mathi</h3>
-            <span class="menu-tag">Best Seller</span>
-          </div>
-          <div class="menu-card-footer">
-            <div class="stars">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <span class="price">₹180</span>
-          </div>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="menu-card animate-on-scroll">
-          <img src="https://foodish-api.com/images/dessert/dessert2.jpg"
-               alt="Malai Ghewar"
-               class="menu-card-image">
-          <div class="menu-card-header">
-            <h3>Malai Ghewar</h3>
-            <span class="menu-tag">Season Special</span>
-          </div>
-          <div class="menu-card-footer">
-            <div class="stars">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star empty"></i>
-            </div>
-            <span class="price">₹580</span>
-          </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="menu-card animate-on-scroll">
-          <img src="https://foodish-api.com/images/samosa/samosa3.jpg"
-               alt="Paneer Jalebi"
-               class="menu-card-image">
-          <div class="menu-card-header">
-            <h3>Paneer Jalebi</h3>
-            <span class="menu-tag">Hot Item</span>
-          </div>
-          <div class="menu-card-footer">
-            <div class="stars">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <span class="price">₹225</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURES SECTION ============ -->
-  <section class="features">
-    <div class="container">
-      <h2 class="section-title animate-on-scroll">Why Choose Our <span class="highlight">Snacks?</span></h2>
-
-      <div class="features-grid">
-        <div class="feature-card animate-on-scroll">
-          <div class="feature-icon">
-            <i class="fas fa-leaf"></i>
-          </div>
-          <h3>Pure Ingredients</h3>
-          <p>Every snack is made with 100% pure desi ghee, fresh spices, and premium quality ingredients. No preservatives, no shortcuts.</p>
-        </div>
-
-        <div class="feature-card featured animate-on-scroll">
-          <div class="feature-icon">
-            <i class="fas fa-crown"></i>
-          </div>
-          <h3>Authentic Taste</h3>
-          <p>Recipes passed down through generations, crafted with the same love and expertise that made Rajbhog a household name in Delhi.</p>
-        </div>
-
-        <div class="feature-card animate-on-scroll">
-          <div class="feature-icon">
-            <i class="fas fa-truck"></i>
-          </div>
-          <h3>Fast Delivery</h3>
-          <p>Fresh namkeen and sweets delivered right to your doorstep. Order online and enjoy Rajbhog's taste at your convenience.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TESTIMONIALS SECTION ============ -->
-  <section class="testimonials" id="testimonials">
-    <div class="container">
-      <h2 class="section-title text-center animate-on-scroll">Our Customers <span class="highlight">Say</span></h2>
-
-      <div class="testimonials-inner">
-        <div class="testimonial-content animate-on-scroll">
-          <div class="testimonial-author">
-            <img src="https://foodish-api.com/images/samosa/samosa1.jpg"
-                 alt="Rahul Sharma"
-                 class="testimonial-avatar">
-            <div>
-              <h3 class="testimonial-name">Rahul Sharma</h3>
-              <div class="stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-            </div>
-          </div>
-
-          <p class="testimonial-quote">
-            "Rajbhog ki mathi aur ghewar ka koi match nahi! Been ordering for every festival and family function. The quality has been consistently amazing over the years. Truly a Delhi gem!"
-          </p>
-
-          <div class="testimonial-nav">
-            <button class="testimonial-nav-btn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-            <img src="https://ui-avatars.com/api/?name=Ojekemi+Emmanuel&background=F8B61C&color=fff"
-                 alt="User 2" class="testimonial-thumb">
-            <img src="https://ui-avatars.com/api/?name=A&background=random"
-                 alt="User 3" class="testimonial-thumb">
-            <img src="https://ui-avatars.com/api/?name=B&background=random"
-                 alt="User 4" class="testimonial-thumb">
-          </div>
-        </div>
-
-        <div class="testimonial-image-wrapper animate-on-scroll">
-          <div class="testimonial-shape-bg"></div>
-          <img src="https://ui-avatars.com/api/?name=C&background=random"
-               alt="Rajbhog Sweets"
-               class="main-testimonial-img">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="main-footer" id="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo">Raj<span>bhog</span></div>
-          <p>Authentic namkeen, sweets & snacks crafted with love since generations in the heart of Delhi.</p>
-          <div class="footer-social">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Opening Hours</h4>
-          <ul>
-            <li>Mon–Sat: 08:30 AM – 10:00 PM</li>
-            <li>Sunday: 08:30 AM – 10:00 PM</li>
-            <li>Open All Days</li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact Us</h4>
-          <ul>
-            <li>Property E-2/256, Shastri Nagar, Inderlok, New Delhi - 110052</li>
-            <li><a href="tel:+918375000950">+91 83750 00950</a></li>
-            <li><a href="mailto:info@rajbhog.in">info@rajbhog.in</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Subscribe</h4>
-          <p style="font-size:14px; color:var(--secondary); margin-bottom:12px;">Get updates on new snacks & festive specials!</p>
-          <div class="footer-subscribe">
-            <input type="email" placeholder="Your email here" aria-label="Email">
-            <button aria-label="Subscribe"><i class="fas fa-arrow-right"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2025 Rajbhog. All rights reserved.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">FAQ</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">
-    <span class="toast-icon"><i class="fas fa-check-circle"></i></span>
-    <span id="toastMessage">Item added to cart!</span>
   </div>
 
-  <!-- ============ JAVASCRIPT ============ -->
-  <script>
-    // ---- Header Scroll Effect ----
-    const header = document.getElementById('mainHeader');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 50);
-    });
+  <!-- Desktop nav -->
+  <nav class="hidden md:flex max-w-container-max mx-auto w-full px-margin-desktop py-3 gap-6 justify-center" aria-label="Main">
+    <a class="text-label-md text-primary border-b-2 border-primary pb-1 font-bold" href="index.html">Home</a>
+    <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="gift-hampers.html">Hampers</a>
+    <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="sweets.html">Sweets</a>
+    <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="shop.html">Namkeen</a>
+    <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="shop.html">Chaat</a>
+    <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+  </nav>
+</header>
 
-    // ---- Mobile Menu Toggle ----
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navLinks = document.getElementById('navLinks');
-    mobileToggle.addEventListener('click', () => {
-      mobileToggle.classList.toggle('active');
-      navLinks.classList.toggle('mobile-open');
-    });
+<!-- Mobile drawer -->
+<div data-nav-backdrop class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+<aside id="mobile-drawer" data-nav-drawer class="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-surface z-[70] translate-x-full transition-transform duration-300 md:hidden flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+    <span class="text-headline-sm text-primary font-bold">Menu</span>
+    <button data-nav-toggle class="p-2 text-primary" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <nav class="flex flex-col p-2" aria-label="Mobile">
+    <a class="px-4 py-3 rounded-lg text-body-lg text-primary font-semibold hover:bg-surface-container" href="index.html">Home</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="gift-hampers.html">Gift Hampers</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="sweets.html">Sweets</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="shop.html">Namkeen &amp; Chaat</a>
+    <a class="px-4 py-3 rounded-lg text-body-lg text-on-surface-variant hover:bg-surface-container hover:text-primary" href="#contact">Contact</a>
+  </nav>
+  <div class="mt-auto p-5 border-t border-outline-variant">
+    <a href="tel:+918375000950" class="flex items-center gap-2 text-label-md text-primary">
+      <span class="material-symbols-outlined text-lg">call</span> +91 83750 00950
+    </a>
+  </div>
+</aside>
 
-    // Close mobile menu on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileToggle.classList.remove('active');
-        navLinks.classList.remove('mobile-open');
-      });
-    });
+<main class="flex-1">
 
-    // ---- Scroll Animations (Intersection Observer) ----
-    const observerOptions = {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
-    };
+  <!-- ============ HERO ============ -->
+  <section class="relative w-full min-h-[70vw] sm:min-h-0 sm:h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+    <img src="assets/images/hero.svg"
+         alt=""
+         aria-hidden="true"
+         class="absolute inset-0 w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25"></div>
+    <div class="relative z-10 text-center px-margin-mobile max-w-4xl mx-auto flex flex-col items-center gap-5 md:gap-6 py-16">
+      <h1 class="text-display-lg-mobile md:text-display-lg text-pure-white drop-shadow-lg">
+        Curated to Delight, Designed to Impress.
+      </h1>
+      <p class="text-body-md md:text-body-lg text-pure-white/90 max-w-2xl">
+        Handcrafted mithai, crisp namkeen and premium gift hampers from the heart of Delhi — made fresh in Inderlok since generations.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <a class="inline-block bg-primary text-white text-label-md py-3 px-8 rounded hover:bg-secondary transition-colors shadow-md uppercase tracking-wider" href="gift-hampers.html">
+          Explore Hampers
+        </a>
+        <a class="inline-block bg-pure-white/95 text-primary text-label-md py-3 px-8 rounded hover:bg-brand-yellow transition-colors shadow-md uppercase tracking-wider" href="sweets.html">
+          Shop Sweets
+        </a>
+      </div>
+    </div>
+  </section>
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
+  <!-- ============ TOP CATEGORIES ============ -->
+  <section class="py-12 bg-surface">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-16">
+      <a class="flex flex-col items-center gap-3 group w-24" href="gift-hampers.html">
+        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+          <img alt="Wedding gifting hampers" class="w-full h-full object-cover rounded-full" src="assets/images/hamper-1.svg"/>
+        </div>
+        <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Wedding<br/>Gifting</span>
+      </a>
+      <a class="flex flex-col items-center gap-3 group w-24" href="gift-hampers.html">
+        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+          <img alt="Corporate gifting hampers" class="w-full h-full object-cover rounded-full" src="assets/images/hamper-2.svg"/>
+        </div>
+        <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Corporate<br/>Gifting</span>
+      </a>
+      <a class="flex flex-col items-center gap-3 group w-24" href="sweets.html">
+        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+          <img alt="Premium assorted Indian sweets" class="w-full h-full object-cover rounded-full" src="assets/images/sweets-1.svg"/>
+        </div>
+        <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Premium<br/>Sweets</span>
+      </a>
+      <a class="flex flex-col items-center gap-3 group w-24" href="shop.html">
+        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
+          <img alt="Namkeen and mathi selection" class="w-full h-full object-cover rounded-full" src="assets/images/namkeen-1.svg"/>
+        </div>
+        <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Namkeen<br/>&amp; Mathi</span>
+      </a>
+    </div>
+  </section>
 
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-      observer.observe(el);
-    });
+  <!-- ============ READY MADE HAMPERS ============ -->
+  <section class="py-16 md:py-section-gap bg-surface-container-lowest border-t border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center mb-10">
+        <h2 class="text-headline-md text-primary mb-2">Ready Made Hampers</h2>
+        <p class="text-body-md text-on-surface-variant">Discover our range of handpicked Rajbhog hampers</p>
+      </div>
 
-    // ---- Cart System ----
-    let cartCount = 0;
-    const cartBadge = document.getElementById('cartBadge');
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-    function updateCart(count) {
-      cartCount += count;
-      cartBadge.textContent = cartCount;
-      cartBadge.style.transform = 'scale(1.3)';
-      setTimeout(() => { cartBadge.style.transition = 'transform 0.2s ease'; cartBadge.style.transform = 'scale(1)'; }, 200);
-    }
+        <article data-product="Festive Dry Fruit Box" data-price="2300" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+          <div class="relative aspect-square p-4">
+            <img alt="Festive Dry Fruit Box" loading="lazy" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="assets/images/hamper-3.svg"/>
+          </div>
+          <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+            <h3 class="text-headline-sm text-on-surface mb-2">Festive Dry Fruit Box</h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Green Cardamom</span>
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Pistachios</span>
+            </div>
+            <div class="mt-auto">
+              <span class="text-[12px] text-on-surface-variant block mb-1">1 Kg</span>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-headline-sm text-secondary">₹2300/-</span>
+              </div>
+              <button data-add class="w-full bg-primary text-white text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+            </div>
+          </div>
+        </article>
 
-    // ---- Toast Notification ----
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toastMessage');
-      toastMsg.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => { toast.classList.remove('show'); }, 2500);
-    }
+        <article data-product="Rajbhog Tokni Hamper" data-price="1805" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+          <div class="relative aspect-square p-4 bg-surface-container-high/30">
+            <img alt="Rajbhog Tokni Hamper" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 rounded" src="assets/images/hamper-1.svg"/>
+          </div>
+          <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+            <h3 class="text-headline-sm text-on-surface mb-2">Rajbhog Tokni Hamper</h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Almonds</span>
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Cashew Nut</span>
+            </div>
+            <div class="mt-auto">
+              <span class="text-[12px] text-on-surface-variant block mb-1">800 gm</span>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-headline-sm text-secondary">₹1805/-</span>
+              </div>
+              <button data-add class="w-full bg-primary text-white text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+            </div>
+          </div>
+        </article>
 
-    // ---- Smooth Scroll for Anchor Links ----
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+        <article data-product="Joyful Gift Hamper" data-price="687" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+          <div class="relative aspect-square p-4">
+            <img alt="Joyful Gift Hamper" loading="lazy" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="assets/images/hamper-2.svg"/>
+          </div>
+          <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+            <h3 class="text-headline-sm text-on-surface mb-2">Joyful Gift Hamper</h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Lemon Bhel</span>
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">All In One</span>
+            </div>
+            <div class="mt-auto">
+              <span class="text-[12px] text-on-surface-variant block mb-1">600 gm</span>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-headline-sm text-secondary">₹687/-</span>
+              </div>
+              <button data-add class="w-full bg-primary text-white text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+            </div>
+          </div>
+        </article>
 
-    // ---- Dots Animation ----
-    const dots = document.querySelectorAll('.dot');
-    let currentDot = 0;
-    setInterval(() => {
-      dots.forEach(d => d.classList.remove('active'));
-      currentDot = (currentDot + 1) % dots.length;
-      dots[currentDot].classList.add('active');
-    }, 3000);
-  </script>
+        <article data-product="Sunshine Gift Basket" data-price="1450" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+          <div class="relative aspect-square p-4">
+            <img alt="Sunshine Gift Basket" loading="lazy" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="assets/images/hamper-3.svg"/>
+          </div>
+          <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
+            <h3 class="text-headline-sm text-on-surface mb-2">Sunshine Gift Basket</h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Assorted</span>
+              <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Sweets</span>
+            </div>
+            <div class="mt-auto">
+              <span class="text-[12px] text-on-surface-variant block mb-1">1.2 Kg</span>
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-headline-sm text-secondary">₹1450/-</span>
+              </div>
+              <button data-add class="w-full bg-primary text-white text-label-md py-2 rounded hover:bg-secondary transition-colors">ADD +</button>
+            </div>
+          </div>
+        </article>
 
+      </div>
+
+      <div class="mt-10 text-center">
+        <a href="gift-hampers.html" class="inline-block px-8 py-3 border-2 border-primary text-primary text-label-md rounded hover:bg-primary hover:text-white transition-colors">
+          View All Hampers
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="py-16 md:py-section-gap bg-surface">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div class="rounded-xl overflow-hidden aspect-[4/3] bg-surface-container">
+        <img loading="lazy" alt="Rajbhog sweets counter in Inderlok, New Delhi" class="w-full h-full object-cover" src="assets/images/sweets-2.svg"/>
+      </div>
+      <div>
+        <h2 class="text-headline-md text-primary mb-4">A Delhi Legacy, Made Fresh Daily</h2>
+        <p class="text-body-md text-on-surface-variant mb-4">
+          Rajbhog is a beloved name in Inderlok, New Delhi — known for authentic namkeen, traditional mithai and irresistible chaat. Every batch is made in pure desi ghee with recipes passed down through generations.
+        </p>
+        <p class="text-body-md text-on-surface-variant mb-6">
+          From our famous masala mathi and malai ghewar to lip-smacking gol gappe and kesar rasmalai, Rajbhog is where tradition meets taste.
+        </p>
+        <div class="grid grid-cols-3 gap-4">
+          <div><p class="text-headline-md text-primary">33+</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Products</p></div>
+          <div><p class="text-headline-md text-primary">100%</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Desi Ghee</p></div>
+          <div><p class="text-headline-md text-primary">PAN</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">India Delivery</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section class="py-16 md:py-section-gap bg-surface-container-lowest border-t border-outline-variant">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <h2 class="text-headline-md text-primary text-center mb-10">Why Choose Rajbhog?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-primary mb-3">eco</span>
+          <h3 class="text-headline-sm text-on-surface mb-2">Pure Ingredients</h3>
+          <p class="text-body-md text-on-surface-variant">100% pure desi ghee, fresh spices and premium ingredients. No preservatives, no shortcuts.</p>
+        </div>
+        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-primary mb-3">workspace_premium</span>
+          <h3 class="text-headline-sm text-on-surface mb-2">Authentic Taste</h3>
+          <p class="text-body-md text-on-surface-variant">Recipes passed down through generations, crafted with the care that made Rajbhog a Delhi household name.</p>
+        </div>
+        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center">
+          <span class="material-symbols-outlined text-4xl text-primary mb-3">local_shipping</span>
+          <h3 class="text-headline-sm text-on-surface mb-2">PAN India Delivery</h3>
+          <p class="text-body-md text-on-surface-variant">Fresh namkeen and sweets delivered to your doorstep. Free shipping on orders above ₹799.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact" class="bg-surface-container-highest border-t border-outline-variant">
+  <div class="w-full py-12 md:py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter max-w-container-max mx-auto text-on-surface">
+    <div class="flex flex-col gap-4">
+      <div class="flex items-center gap-2">
+        <img src="favicon.svg" alt="" class="h-9 w-9" aria-hidden="true"/>
+        <span class="text-headline-sm text-primary font-bold">Rajbhog</span>
+      </div>
+      <p class="text-body-md text-on-surface-variant">Authentic namkeen, mithai &amp; gift hampers crafted with love in the heart of Delhi.</p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <h4 class="text-headline-sm text-primary mb-1">Menu</h4>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="gift-hampers.html">Gift Hampers</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="sweets.html">Sweets</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="shop.html">Namkeen &amp; Chaat</a>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <h4 class="text-headline-sm text-primary mb-1">Visit Us</h4>
+      <p class="text-body-md text-on-surface-variant">Property E-2/256, Shastri Nagar,<br/>Inderlok, New Delhi – 110052</p>
+      <a class="text-label-md text-on-surface-variant hover:text-primary" href="tel:+918375000950">+91 83750 00950</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary" href="mailto:info@rajbhog.in">info@rajbhog.in</a>
+      <p class="text-label-sm text-on-surface-variant">Open all days · 8:30 AM – 10:00 PM</p>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <h4 class="text-headline-sm text-primary">With Love, From Rajbhog</h4>
+      <p class="text-body-md text-on-surface-variant">Subscribe for festive specials and new arrivals.</p>
+      <form data-newsletter class="flex mt-2">
+        <label for="nl-home" class="sr-only">Email address</label>
+        <input id="nl-home" required class="w-full min-w-0 bg-pure-white border border-outline rounded-l py-2 px-4 focus:outline-none focus:border-primary text-body-md" placeholder="Enter Email Id" type="email"/>
+        <button type="submit" class="bg-primary-container text-white px-4 py-2 rounded-r hover:bg-secondary transition-colors flex-shrink-0" aria-label="Subscribe">
+          <span class="material-symbols-outlined text-lg align-middle">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <div class="border-t border-outline-variant/50 py-4 text-center px-4">
+    <p class="text-label-sm text-on-surface-variant">© 2026 Rajbhog. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
 </body>
 </html>
