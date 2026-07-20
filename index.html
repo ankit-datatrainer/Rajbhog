@@ -19,6 +19,186 @@
   body { font-family: 'Hanken Grotesk', sans-serif; }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* ======== SCROLL-REVEAL ANIMATION SYSTEM ======== */
+
+  /* --- Base hidden state for all animated elements --- */
+  [data-anim] {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  [data-anim].is-visible {
+    opacity: 1;
+  }
+
+  /* --- HERO: Cinematic curtain-rise with text cascade --- */
+  [data-anim="hero-img"] {
+    opacity: 1; /* image always visible, it scales */
+    transform: scale(1.15);
+    transition: transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-anim="hero-img"].is-visible {
+    transform: scale(1);
+  }
+
+  [data-anim="hero-text"] {
+    transform: translateY(60px);
+    filter: blur(6px);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.8s ease,
+                filter 1s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="hero-text"].is-visible {
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+
+  /* --- CATEGORIES: Elastic bounce-in from below --- */
+  [data-anim="cat-bubble"] {
+    transform: translateY(50px) scale(0.5);
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.5s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="cat-bubble"].is-visible {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  /* --- HAMPER CARDS: Staggered lift with subtle rotation --- */
+  [data-anim="card-rise"] {
+    transform: translateY(80px) rotate(2deg);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.6s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="card-rise"].is-visible {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  /* --- SECTION HEADINGS: Clip-path wipe reveal --- */
+  [data-anim="heading-wipe"] {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-20px);
+    transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.6s ease;
+  }
+  [data-anim="heading-wipe"].is-visible {
+    clip-path: inset(0 0% 0 0);
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* --- ABOUT: Image slides from left, text from right --- */
+  [data-anim="slide-left"] {
+    transform: translateX(-100px) scale(0.95);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.7s ease;
+  }
+  [data-anim="slide-left"].is-visible {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+
+  [data-anim="slide-right"] {
+    transform: translateX(100px);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.7s ease;
+    transition-delay: 0.15s;
+  }
+  [data-anim="slide-right"].is-visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* --- STATS COUNTER: Scale pop with number grow --- */
+  [data-anim="stat-pop"] {
+    transform: scale(0) translateY(20px);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.4s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="stat-pop"].is-visible {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  /* --- WHY CHOOSE US: 3D Perspective flip-in --- */
+  [data-anim="flip-in"] {
+    transform: perspective(800px) rotateY(-25deg) translateZ(-60px);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.6s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="flip-in"].is-visible {
+    transform: perspective(800px) rotateY(0deg) translateZ(0);
+    opacity: 1;
+  }
+
+  /* --- CTA BUTTON: Glow pulse after reveal --- */
+  [data-anim="cta-glow"] {
+    transform: translateY(30px) scale(0.9);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.5s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="cta-glow"].is-visible {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    animation: glow-pulse 2s ease-in-out 1s 3;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(79, 17, 0, 0); }
+    50% { box-shadow: 0 0 20px 4px rgba(79, 17, 0, 0.25); }
+  }
+
+  /* --- FOOTER: Columns rise one by one --- */
+  [data-anim="footer-col"] {
+    transform: translateY(50px);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.5s ease;
+    transition-delay: var(--delay, 0s);
+  }
+  [data-anim="footer-col"].is-visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* --- Decorative shimmer line for section dividers --- */
+  [data-anim="shimmer-line"]::after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 0;
+    margin: 0.5rem auto 0;
+    background: linear-gradient(90deg, transparent, #9e4b1b, #d4952a, #9e4b1b, transparent);
+    border-radius: 2px;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.4s;
+  }
+  [data-anim="shimmer-line"].is-visible::after {
+    width: 80px;
+  }
+
+  /* --- Respect reduced motion preference --- */
+  @media (prefers-reduced-motion: reduce) {
+    [data-anim] {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      clip-path: none !important;
+      transition: none !important;
+      animation: none !important;
+    }
+    [data-anim="shimmer-line"]::after {
+      width: 80px !important;
+      transition: none !important;
+    }
+  }
 </style>
 </head>
 <body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
@@ -97,20 +277,17 @@
 <main class="flex-1">
 
   <!-- ============ HERO ============ -->
-  <section class="relative w-full min-h-[70vw] sm:min-h-0 sm:h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
-    <img src="assets/images/hero.svg"
-         alt=""
-         aria-hidden="true"
-         class="absolute inset-0 w-full h-full object-cover"/>
+  <section class="relative w-full min-h-[70vw] sm:min-h-0 sm:h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden" data-anim-group="hero">
+    <picture class="contents" data-anim="hero-img"><source type="image/webp" srcset="assets/images/hero-640.webp 640w, assets/images/hero-1024.webp 1024w" sizes="100vw"><img src="assets/images/hero-1024.jpg" srcset="assets/images/hero-640.jpg 640w, assets/images/hero-1024.jpg 1024w" sizes="100vw" width="1024" height="1024" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover"></picture>
     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/25"></div>
     <div class="relative z-10 text-center px-margin-mobile max-w-4xl mx-auto flex flex-col items-center gap-5 md:gap-6 py-16">
-      <h1 class="text-display-lg-mobile md:text-display-lg text-pure-white drop-shadow-lg">
+      <h1 class="text-display-lg-mobile md:text-display-lg text-pure-white drop-shadow-lg" data-anim="hero-text" style="--delay:0.3s">
         Curated to Delight, Designed to Impress.
       </h1>
-      <p class="text-body-md md:text-body-lg text-pure-white/90 max-w-2xl">
+      <p class="text-body-md md:text-body-lg text-pure-white/90 max-w-2xl" data-anim="hero-text" style="--delay:0.55s">
         Handcrafted mithai, crisp namkeen and premium gift hampers from the heart of Delhi — made fresh in Inderlok since generations.
       </p>
-      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto" data-anim="hero-text" style="--delay:0.8s">
         <a class="inline-block bg-primary text-white text-label-md py-3 px-8 rounded hover:bg-secondary transition-colors shadow-md uppercase tracking-wider" href="gift-hampers.html">
           Explore Hampers
         </a>
@@ -122,29 +299,29 @@
   </section>
 
   <!-- ============ TOP CATEGORIES ============ -->
-  <section class="py-12 bg-surface">
+  <section class="py-12 bg-surface" data-anim-group="categories">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-16">
-      <a class="flex flex-col items-center gap-3 group w-24" href="gift-hampers.html">
+      <a class="flex flex-col items-center gap-3 group w-24" href="gift-hampers.html" data-anim="cat-bubble" style="--delay:0s">
         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
-          <img alt="Wedding gifting hampers" class="w-full h-full object-cover rounded-full" src="assets/images/hamper-1.svg"/>
+          <picture class="contents"><source type="image/webp" srcset="assets/images/hamper-200.webp 200w, assets/images/hamper-400.webp 400w, assets/images/hamper-800.webp 800w" sizes="96px"><img src="assets/images/hamper-400.jpg" srcset="assets/images/hamper-200.jpg 200w, assets/images/hamper-400.jpg 400w, assets/images/hamper-800.jpg 800w" sizes="96px" width="400" height="400" alt="Wedding gifting hampers" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-full"></picture>
         </div>
         <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Wedding<br/>Gifting</span>
       </a>
-      <a class="flex flex-col items-center gap-3 group w-24" href="gift-hampers.html">
+      <a class="flex flex-col items-center gap-3 group w-24" href="gift-hampers.html" data-anim="cat-bubble" style="--delay:0.1s">
         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
-          <img alt="Corporate gifting hampers" class="w-full h-full object-cover rounded-full" src="assets/images/hamper-2.svg"/>
+          <picture class="contents"><source type="image/webp" srcset="assets/images/hamper-200.webp 200w, assets/images/hamper-400.webp 400w, assets/images/hamper-800.webp 800w" sizes="96px"><img src="assets/images/hamper-400.jpg" srcset="assets/images/hamper-200.jpg 200w, assets/images/hamper-400.jpg 400w, assets/images/hamper-800.jpg 800w" sizes="96px" width="400" height="400" alt="Corporate gifting hampers" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-full"></picture>
         </div>
         <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Corporate<br/>Gifting</span>
       </a>
-      <a class="flex flex-col items-center gap-3 group w-24" href="sweets.html">
+      <a class="flex flex-col items-center gap-3 group w-24" href="sweets.html" data-anim="cat-bubble" style="--delay:0.2s">
         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
-          <img alt="Premium assorted Indian sweets" class="w-full h-full object-cover rounded-full" src="assets/images/sweets-1.svg"/>
+          <picture class="contents"><source type="image/webp" srcset="assets/images/sweets-200.webp 200w, assets/images/sweets-400.webp 400w, assets/images/sweets-800.webp 800w" sizes="96px"><img src="assets/images/sweets-400.jpg" srcset="assets/images/sweets-200.jpg 200w, assets/images/sweets-400.jpg 400w, assets/images/sweets-800.jpg 800w" sizes="96px" width="400" height="400" alt="Premium assorted Indian sweets" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-full"></picture>
         </div>
         <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Premium<br/>Sweets</span>
       </a>
-      <a class="flex flex-col items-center gap-3 group w-24" href="shop.html">
+      <a class="flex flex-col items-center gap-3 group w-24" href="shop.html" data-anim="cat-bubble" style="--delay:0.3s">
         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-outline-variant group-hover:border-primary transition-colors p-1 bg-pure-white">
-          <img alt="Namkeen and mathi selection" class="w-full h-full object-cover rounded-full" src="assets/images/namkeen-1.svg"/>
+          <picture class="contents"><source type="image/webp" srcset="assets/images/namkeen-200.webp 200w, assets/images/namkeen-400.webp 400w, assets/images/namkeen-800.webp 800w" sizes="96px"><img src="assets/images/namkeen-400.jpg" srcset="assets/images/namkeen-200.jpg 200w, assets/images/namkeen-400.jpg 400w, assets/images/namkeen-800.jpg 800w" sizes="96px" width="400" height="400" alt="Namkeen and mathi selection" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-full"></picture>
         </div>
         <span class="text-label-sm text-on-surface text-center uppercase tracking-wide group-hover:text-primary transition-colors">Namkeen<br/>&amp; Mathi</span>
       </a>
@@ -155,18 +332,18 @@
   <section class="py-16 md:py-section-gap bg-surface-container-lowest border-t border-outline-variant">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
       <div class="text-center mb-10">
-        <h2 class="text-headline-md text-primary mb-2">Ready Made Hampers</h2>
-        <p class="text-body-md text-on-surface-variant">Discover our range of handpicked Rajbhog hampers</p>
+        <h2 class="text-headline-md text-primary mb-2" data-anim="heading-wipe" data-anim-root>Ready Made Hampers</h2>
+        <p class="text-body-md text-on-surface-variant" data-anim="shimmer-line">Discover our range of handpicked Rajbhog hampers</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <article data-product="Festive Dry Fruit Box" data-price="2300" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <article data-product="Festive Dry Fruit Box" data-price="2300" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col" data-anim="card-rise" style="--delay:0s">
           <div class="relative aspect-square p-4">
-            <img alt="Festive Dry Fruit Box" loading="lazy" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="assets/images/hamper-3.svg"/>
+            <picture class="contents"><source type="image/webp" srcset="assets/images/hamper-200.webp 200w, assets/images/hamper-400.webp 400w, assets/images/hamper-800.webp 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"><img src="assets/images/hamper-400.jpg" srcset="assets/images/hamper-200.jpg 200w, assets/images/hamper-400.jpg 400w, assets/images/hamper-800.jpg 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="400" height="400" alt="Festive Dry Fruit Box" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"></picture>
           </div>
           <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
-            <h3 class="text-headline-sm text-on-surface mb-2">Festive Dry Fruit Box</h3>
+            <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">Festive Dry Fruit Box</h3>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Green Cardamom</span>
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Pistachios</span>
@@ -181,12 +358,12 @@
           </div>
         </article>
 
-        <article data-product="Rajbhog Tokni Hamper" data-price="1805" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <article data-product="Rajbhog Tokni Hamper" data-price="1805" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col" data-anim="card-rise" style="--delay:0.12s">
           <div class="relative aspect-square p-4 bg-surface-container-high/30">
-            <img alt="Rajbhog Tokni Hamper" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 rounded" src="assets/images/hamper-1.svg"/>
+            <picture class="contents"><source type="image/webp" srcset="assets/images/hamper-200.webp 200w, assets/images/hamper-400.webp 400w, assets/images/hamper-800.webp 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"><img src="assets/images/hamper-400.jpg" srcset="assets/images/hamper-200.jpg 200w, assets/images/hamper-400.jpg 400w, assets/images/hamper-800.jpg 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="400" height="400" alt="Rajbhog Tokni Hamper" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 rounded"></picture>
           </div>
           <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
-            <h3 class="text-headline-sm text-on-surface mb-2">Rajbhog Tokni Hamper</h3>
+            <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">Rajbhog Tokni Hamper</h3>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Almonds</span>
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Cashew Nut</span>
@@ -201,12 +378,12 @@
           </div>
         </article>
 
-        <article data-product="Joyful Gift Hamper" data-price="687" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <article data-product="Joyful Gift Hamper" data-price="687" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col" data-anim="card-rise" style="--delay:0.24s">
           <div class="relative aspect-square p-4">
-            <img alt="Joyful Gift Hamper" loading="lazy" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="assets/images/hamper-2.svg"/>
+            <picture class="contents"><source type="image/webp" srcset="assets/images/hamper-200.webp 200w, assets/images/hamper-400.webp 400w, assets/images/hamper-800.webp 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"><img src="assets/images/hamper-400.jpg" srcset="assets/images/hamper-200.jpg 200w, assets/images/hamper-400.jpg 400w, assets/images/hamper-800.jpg 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="400" height="400" alt="Joyful Gift Hamper" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"></picture>
           </div>
           <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
-            <h3 class="text-headline-sm text-on-surface mb-2">Joyful Gift Hamper</h3>
+            <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">Joyful Gift Hamper</h3>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Lemon Bhel</span>
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">All In One</span>
@@ -221,12 +398,12 @@
           </div>
         </article>
 
-        <article data-product="Sunshine Gift Basket" data-price="1450" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col">
+        <article data-product="Sunshine Gift Basket" data-price="1450" class="bg-pure-white border border-outline-variant rounded-lg overflow-hidden group hover:shadow-lg transition-shadow flex flex-col" data-anim="card-rise" style="--delay:0.36s">
           <div class="relative aspect-square p-4">
-            <img alt="Sunshine Gift Basket" loading="lazy" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300" src="assets/images/hamper-3.svg"/>
+            <picture class="contents"><source type="image/webp" srcset="assets/images/hamper-200.webp 200w, assets/images/hamper-400.webp 400w, assets/images/hamper-800.webp 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"><img src="assets/images/hamper-400.jpg" srcset="assets/images/hamper-200.jpg 200w, assets/images/hamper-400.jpg 400w, assets/images/hamper-800.jpg 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="400" height="400" alt="Sunshine Gift Basket" loading="lazy" decoding="async" class="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-300"></picture>
           </div>
           <div class="p-4 flex flex-col flex-1 border-t border-outline-variant/50">
-            <h3 class="text-headline-sm text-on-surface mb-2">Sunshine Gift Basket</h3>
+            <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">Sunshine Gift Basket</h3>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Assorted</span>
               <span class="text-[10px] uppercase font-bold text-outline border border-outline rounded px-2 py-1">Sweets</span>
@@ -244,7 +421,7 @@
       </div>
 
       <div class="mt-10 text-center">
-        <a href="gift-hampers.html" class="inline-block px-8 py-3 border-2 border-primary text-primary text-label-md rounded hover:bg-primary hover:text-white transition-colors">
+        <a href="gift-hampers.html" class="inline-block px-8 py-3 border-2 border-primary text-primary text-label-md rounded hover:bg-primary hover:text-white transition-colors" data-anim="cta-glow" style="--delay:0.5s">
           View All Hampers
         </a>
       </div>
@@ -252,12 +429,12 @@
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section class="py-16 md:py-section-gap bg-surface">
+  <section class="py-16 md:py-section-gap bg-surface" data-anim-group="about">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-10 md:gap-16 items-center">
-      <div class="rounded-xl overflow-hidden aspect-[4/3] bg-surface-container">
-        <img loading="lazy" alt="Rajbhog sweets counter in Inderlok, New Delhi" class="w-full h-full object-cover" src="assets/images/sweets-2.svg"/>
+      <div class="rounded-xl overflow-hidden aspect-[4/3] bg-surface-container" data-anim="slide-left">
+        <picture class="contents"><source type="image/webp" srcset="assets/images/sweets-200.webp 200w, assets/images/sweets-400.webp 400w, assets/images/sweets-800.webp 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"><img src="assets/images/sweets-400.jpg" srcset="assets/images/sweets-200.jpg 200w, assets/images/sweets-400.jpg 400w, assets/images/sweets-800.jpg 800w" sizes="(min-width:1280px) 300px, (min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw" width="400" height="400" alt="Rajbhog sweets counter in Inderlok, New Delhi" loading="lazy" decoding="async" class="w-full h-full object-cover"></picture>
       </div>
-      <div>
+      <div data-anim="slide-right">
         <h2 class="text-headline-md text-primary mb-4">A Delhi Legacy, Made Fresh Daily</h2>
         <p class="text-body-md text-on-surface-variant mb-4">
           Rajbhog is a beloved name in Inderlok, New Delhi — known for authentic namkeen, traditional mithai and irresistible chaat. Every batch is made in pure desi ghee with recipes passed down through generations.
@@ -266,32 +443,32 @@
           From our famous masala mathi and malai ghewar to lip-smacking gol gappe and kesar rasmalai, Rajbhog is where tradition meets taste.
         </p>
         <div class="grid grid-cols-3 gap-4">
-          <div><p class="text-headline-md text-primary">33+</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Products</p></div>
-          <div><p class="text-headline-md text-primary">100%</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Desi Ghee</p></div>
-          <div><p class="text-headline-md text-primary">PAN</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">India Delivery</p></div>
+          <div data-anim="stat-pop" style="--delay:0.3s"><p class="text-headline-md text-primary">33+</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Products</p></div>
+          <div data-anim="stat-pop" style="--delay:0.45s"><p class="text-headline-md text-primary">100%</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">Desi Ghee</p></div>
+          <div data-anim="stat-pop" style="--delay:0.6s"><p class="text-headline-md text-primary">PAN</p><p class="text-label-sm text-on-surface-variant uppercase tracking-wide">India Delivery</p></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ WHY CHOOSE US ============ -->
-  <section class="py-16 md:py-section-gap bg-surface-container-lowest border-t border-outline-variant">
+  <section class="py-16 md:py-section-gap bg-surface-container-lowest border-t border-outline-variant" data-anim-group="why">
     <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      <h2 class="text-headline-md text-primary text-center mb-10">Why Choose Rajbhog?</h2>
+      <h2 class="text-headline-md text-primary text-center mb-10" data-anim="heading-wipe" data-anim-root>Why Choose Rajbhog?</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center">
+        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center" data-anim="flip-in" style="--delay:0s">
           <span class="material-symbols-outlined text-4xl text-primary mb-3">eco</span>
-          <h3 class="text-headline-sm text-on-surface mb-2">Pure Ingredients</h3>
+          <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">Pure Ingredients</h3>
           <p class="text-body-md text-on-surface-variant">100% pure desi ghee, fresh spices and premium ingredients. No preservatives, no shortcuts.</p>
         </div>
-        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center">
+        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center" data-anim="flip-in" style="--delay:0.15s">
           <span class="material-symbols-outlined text-4xl text-primary mb-3">workspace_premium</span>
-          <h3 class="text-headline-sm text-on-surface mb-2">Authentic Taste</h3>
+          <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">Authentic Taste</h3>
           <p class="text-body-md text-on-surface-variant">Recipes passed down through generations, crafted with the care that made Rajbhog a Delhi household name.</p>
         </div>
-        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center">
+        <div class="bg-surface-cream border border-outline-variant rounded-xl p-8 text-center" data-anim="flip-in" style="--delay:0.3s">
           <span class="material-symbols-outlined text-4xl text-primary mb-3">local_shipping</span>
-          <h3 class="text-headline-sm text-on-surface mb-2">PAN India Delivery</h3>
+          <h3 class="text-[17px] md:text-headline-sm leading-snug text-on-surface mb-2">PAN India Delivery</h3>
           <p class="text-body-md text-on-surface-variant">Fresh namkeen and sweets delivered to your doorstep. Free shipping on orders above ₹799.</p>
         </div>
       </div>
@@ -301,9 +478,9 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer id="contact" class="bg-surface-container-highest border-t border-outline-variant">
+<footer id="contact" class="bg-surface-container-highest border-t border-outline-variant" data-anim-group="footer">
   <div class="w-full py-12 md:py-16 px-margin-mobile md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-gutter max-w-container-max mx-auto text-on-surface">
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4" data-anim="footer-col" style="--delay:0s">
       <div class="flex items-center gap-2">
         <img src="favicon.svg" alt="" class="h-9 w-9" aria-hidden="true"/>
         <span class="text-headline-sm text-primary font-bold">Rajbhog</span>
@@ -311,22 +488,22 @@
       <p class="text-body-md text-on-surface-variant">Authentic namkeen, mithai &amp; gift hampers crafted with love in the heart of Delhi.</p>
     </div>
 
-    <div class="flex flex-col gap-3">
+    <div class="flex flex-col gap-3" data-anim="footer-col" style="--delay:0.1s">
       <h4 class="text-headline-sm text-primary mb-1">Menu</h4>
-      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="gift-hampers.html">Gift Hampers</a>
-      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="sweets.html">Sweets</a>
-      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all" href="shop.html">Namkeen &amp; Chaat</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all inline-block py-1.5" href="gift-hampers.html">Gift Hampers</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all inline-block py-1.5" href="sweets.html">Sweets</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary transition-all inline-block py-1.5" href="shop.html">Namkeen &amp; Chaat</a>
     </div>
 
-    <div class="flex flex-col gap-3">
+    <div class="flex flex-col gap-3" data-anim="footer-col" style="--delay:0.2s">
       <h4 class="text-headline-sm text-primary mb-1">Visit Us</h4>
       <p class="text-body-md text-on-surface-variant">Property E-2/256, Shastri Nagar,<br/>Inderlok, New Delhi – 110052</p>
-      <a class="text-label-md text-on-surface-variant hover:text-primary" href="tel:+918375000950">+91 83750 00950</a>
-      <a class="text-label-md text-on-surface-variant hover:text-primary" href="mailto:info@rajbhog.in">info@rajbhog.in</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary inline-block py-1.5" href="tel:+918375000950">+91 83750 00950</a>
+      <a class="text-label-md text-on-surface-variant hover:text-primary inline-block py-1.5" href="mailto:info@rajbhog.in">info@rajbhog.in</a>
       <p class="text-label-sm text-on-surface-variant">Open all days · 8:30 AM – 10:00 PM</p>
     </div>
 
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4" data-anim="footer-col" style="--delay:0.3s">
       <h4 class="text-headline-sm text-primary">With Love, From Rajbhog</h4>
       <p class="text-body-md text-on-surface-variant">Subscribe for festive specials and new arrivals.</p>
       <form data-newsletter class="flex mt-2">
@@ -344,5 +521,35 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+/* ======== Scroll-Reveal Animation Engine ======== */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('[data-anim]').forEach(function(el){ el.classList.add('is-visible'); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('[data-anim]').forEach(function(el){
+    observer.observe(el);
+  });
+
+  /* Hero fires immediately (already in viewport) */
+  var heroGroup = document.querySelector('[data-anim-group="hero"]');
+  if(heroGroup){
+    heroGroup.querySelectorAll('[data-anim]').forEach(function(el){
+      el.classList.add('is-visible');
+    });
+  }
+})();
+</script>
 </body>
 </html>
